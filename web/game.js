@@ -1,4 +1,4 @@
-/* Murderchickens arena prototype. Logic is separate from drawing so it can be simulated. */
+/* Murder Chickens arena prototype. Logic is separate from drawing so it can be simulated. */
 (function (root) {
 'use strict';
 var W = 960, H = 720, F = { x0: 12, y0: 60, x1: 948, y1: 678 };
@@ -70,7 +70,7 @@ function inBox(px, py, o, box, pad) {
   return px >= o.x + box[0] - pad && px <= o.x + box[2] + pad && py >= o.y + box[1] - pad && py <= o.y + box[3] + pad;
 }
 
-function newPlayer() { return { power: 0, superT: 0, score: 0, lives: 3, level: 1, nextLife: T.extraLife, out: false, field: null }; }
+function newPlayer() { return { power: 0, icons: [], superT: 0, score: 0, lives: 3, level: 1, nextLife: T.extraLife, out: false, field: null }; }
 function newGame(players, seed) {
   var g = { rand: rng(seed || Date.now()), players: [], cur: 0, state: 'ready', timer: T.readyTime, events: [], t: 0 };
   for (var i = 0; i < players; i++) g.players.push(newPlayer());
@@ -280,11 +280,18 @@ function gunLevel(lv) { return lv >= 5 ? 3 : lv >= 3 ? 2 : 1; }
 
 /* Saving animals charges the meter. A full meter is a short supercharged gun. Losses drain it,
    but the gun you earned by level is never taken away. */
-function charge(g, n) {
+function slots(power) { return power >= 0.999 ? 3 : Math.ceil((power - 0.01) / 0.34); }
+/* from = the animal that gave the power: {x, y, type}. The screen shows it flowing into the hen. */
+function charge(g, n, from) {
   var P = g.players[g.cur];
   if (P.superT > 0) return;
+  var was = slots(P.power);
   P.power = clamp(P.power + n, 0, 1);
-  if (P.power >= 0.999) { P.power = 0; P.superT = T.superTime; g.events.push('power'); }
+  var now = slots(P.power);
+  P.icons = P.icons.slice(0, Math.min(was, now));
+  while (from && P.icons.length < now) P.icons.push(from.type);
+  if (from) { g.fx.push({ type: 'soak', x: from.x, y: from.y, t: 0, slot: Math.max(0, now - 1) }); g.events.push('soak' + Math.max(1, now)); }
+  if (P.power >= 0.999) { P.power = 0; P.superT = T.superTime; g.fx.push({ type: 'surge', x: g.hen.x, y: g.hen.y, t: 0 }); g.events.push('power'); }
 }
 
 function fire(g, dx, dy) {
@@ -608,7 +615,7 @@ function updateAnimals(g, dt) {
       L.saved++;
       var pts = 1000 * Math.min(5, L.saved);                                /* each save this level is worth more */
       c.gone = true; award(g, pts); say(g, String(pts), c.x, c.y); g.events.push('moo');
-      charge(g, T.rescueCharge);
+      charge(g, T.rescueCharge, c);
     }
   });
   L.animals = L.animals.filter(function (c) { return !c.gone; });
@@ -686,7 +693,7 @@ function updateBolts(g, dt) {
           if (c.hp <= 0) {                                        /* armor off: she is herself again */
             c.state = 'walk'; c.calm = 4;
             award(g, 3000); say(g, '3000', c.x, c.y - 30); g.events.push('boom');
-            charge(g, T.rescueCharge * 1.5);
+            charge(g, T.rescueCharge * 1.5, c);
           }
         }
       }
@@ -753,7 +760,7 @@ function updateRoundUp(g, input, dt) {
     c.a = h.x < c.fromX ? Math.PI : 0;
     if (c.fly >= 1) {
       L.saved++; var pts = 1000 * Math.min(5, L.saved);
-      c.gone = true; award(g, pts); say(g, String(pts), h.x, h.y - 20); g.events.push('moo'); charge(g, T.rescueCharge);
+      c.gone = true; award(g, pts); say(g, String(pts), h.x, h.y - 20); g.events.push('moo'); charge(g, T.rescueCharge, { x: h.x, y: h.y, type: c.type });
     }
   });
   L.animals = L.animals.filter(function (c) { return !c.gone; });
@@ -764,7 +771,7 @@ function updateRoundUp(g, input, dt) {
 function update(g, input, dt) {
   g.t += dt;
   g.fx.forEach(function (f) { f.t += dt; });
-  g.fx = g.fx.filter(function (f) { return f.t < (f.type === 'text' ? 1.1 : 0.6); });
+  g.fx = g.fx.filter(function (f) { return f.t < (f.type === 'text' ? 1.1 : f.type === 'soak' || f.type === 'surge' ? 0.9 : 0.6); });
   if (g.state === 'over') { g.timer -= dt; return; }
   if (g.state === 'dying') { g.timer -= dt; if (g.timer <= 0) afterDeath(g); return; }
   if (g.state === 'clear') {

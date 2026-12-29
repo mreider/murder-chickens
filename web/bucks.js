@@ -20,10 +20,21 @@ function history(now, hours) {
   for (var t = Math.floor(now / step) * step - h * HOUR; t <= now; t += step) out.push([new Date(t).toISOString(), price(t)]);
   return out;
 }
-var NEWS = ['Fox appointed head of coop security', 'Founder says funds are safe, will not say where', 'Audit finds 40% of reserves are gravel',
-  'Insider trading probe finds the insider was an egg', 'Saucer buys the dip, then the cow', 'Rooster claims he invented morning',
-  'Exchange halts withdrawals after being eaten', 'Holders told to sit on it until it hatches', 'Court rules chicken is not a security, remains very armed',
-  'Whale alert: it is a cow, and it is leaving', 'Celebrity endorses Bucks, is a goat', 'Developers ship update, it is mostly feathers'];
+var NEWS = [
+  "Scientists confirm egg came first.",
+  "Cow abducted in broad daylight, daylight also missing.",
+  "Chicken Buck doubles, holder now has two.",
+  "Investigators find smaller rug under pulled rug.",
+  "Farmer counting cows to fall asleep wakes up two short.",
+  "Search party for missing cow also abducted.",
+  "UFO spotted by man who wasn't looking.",
+  "Hen lays blank egg, calls it a draft.",
+  "Man sells half a Buck, forgets which half.",
+  "Fox cleared after witnesses found delicious.",
+  "Audit finds all the money, none of which exists.",
+  "Aliens return identical twin cow, already had one.",
+  "Barn clock thieves expected to serve time.",
+  "Bank run at chicken coop stopped by fence."];
 function headlines(now, n) {
   var out = [], h = Math.floor(now / HOUR), used = {};
   for (var k = 0; out.length < n && k < 60; k++) { var i = Math.floor(hash(h - k) * NEWS.length); if (!used[i]) { used[i] = 1; out.push(NEWS[i]); } }

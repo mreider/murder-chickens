@@ -6,7 +6,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Murderchickens arena test</title>
+<title>Murder Chickens</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;background:#000;color:#cfd5ea;height:100%;overflow:hidden}
@@ -16,7 +16,7 @@ p{margin:0;text-align:center;padding:0 8px}
 </style>
 </head>
 <body>
-<canvas id="c" width="960" height="720" tabindex="0" aria-label="Murderchickens game. Press 1 or 2 to start."></canvas>
+<canvas id="c" width="960" height="720" tabindex="0" aria-label="Murder Chickens game. Press 1 or 2 to start."></canvas>
 <p>Click the game first. WASD move, arrows fire, P pause, M mute, H show hit areas.</p>
 <script src="game.js"></script>
 <script>
@@ -83,13 +83,15 @@ function beep(freq, to, dur, type, vol) {
   g.gain.setValueAtTime(vol || 0.04,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur);
   o.connect(g).connect(audio.destination); o.start(t); o.stop(t+dur);
 }
+function tune(notes) { notes.forEach((f, i) => setTimeout(() => beep(f, f*1.02, 0.14, 'square', 0.06), i*70)); }
 const SFX = { fire:()=>beep(880,220,0.07,'square',0.02), boom:()=>beep(220,40,0.18,'sawtooth'), die:()=>beep(600,50,0.7,'sawtooth',0.07),
   moo:()=>beep(180,120,0.35,'triangle',0.1), clear:()=>beep(440,1320,0.5), life:()=>beep(660,1760,0.4), spit:()=>beep(300,600,0.1,'triangle'), level:()=>beep(220,440,0.3),
   saucer:()=>beep(900,500,0.4,'sine',0.05), beam:()=>beep(400,900,0.6,'sine',0.05), taken:()=>beep(500,80,0.6,'square'),
-  mount:()=>beep(300,900,0.25,'square',0.07), spook:()=>beep(200,120,0.2,'sawtooth',0.07), power:()=>beep(400,1600,0.6,'square',0.08),
+  mount:()=>beep(300,900,0.25,'square',0.07), spook:()=>beep(200,120,0.2,'sawtooth',0.07), power:()=>{ tune([523,659,784,1047,1319,1568]); beep(100,900,0.8,'sawtooth',0.08); },
   nooo:()=>{ beep(700,60,1.4,'sawtooth',0.14); beep(523,50,1.6,'square',0.08); }, splat:()=>beep(220,60,0.18,'sine',0.12),
   dizzy:()=>beep(700,250,0.5,'sine',0.08), squash:()=>beep(150,40,0.25,'square',0.08),
-  angry:()=>beep(200,600,0.6,'sawtooth',0.06), horn:()=>beep(330,330,0.5,'square',0.06), tractor:()=>beep(70,60,1.2,'sawtooth',0.08) };
+  angry:()=>beep(200,600,0.6,'sawtooth',0.06),
+  soak1:()=>tune([392,523]), soak2:()=>tune([523,659,784]), soak3:()=>tune([659,784,1047]), horn:()=>beep(330,330,0.5,'square',0.06), tractor:()=>beep(70,60,1.2,'sawtooth',0.08) };
 
 let scores = [];
 try { scores = JSON.parse(localStorage.getItem('mc-scores') || '[]'); } catch (e) {}
@@ -186,10 +188,17 @@ function bottomBar(g, P) {
   if (g.state === 'ready' && count > shown) { shown = count; beep(660 + count*40, 990 + count*40, 0.07, 'square', 0.04); }
   const hot = P.superT > 0, fill = hot ? P.superT / MC.T.superTime : P.power;
   text(hot ? 'SUPER!' : 'POWER', 392, 693, 12, hot && Math.floor(g.t*8)%2 ? '#fff' : '#7df9ff', 'right');
-  cx.strokeStyle = '#655aa0'; cx.lineWidth = 2; cx.strokeRect(402, 692, 176, 14);
-  cx.fillStyle = hot ? '#ffd23f' : '#7df9ff';
-  if (hot) cx.fillRect(405, 695, 170 * fill, 8);
-  else for (let i = 0; i < 3; i++) if (fill > i * 0.34 + 0.01) cx.fillRect(405 + i*57, 695, 55, 8);   /* three rescues fill it */
+  /* three slots, one for each animal that powered you up */
+  for (let i = 0; i < 3; i++) {
+    const x = 403 + i*59, on = !hot && fill > i * 0.34 + 0.01;
+    cx.fillStyle = on ? '#2b2160' : '#0c0a1c'; cx.fillRect(x, 686, 55, 30);
+    if (hot) { cx.fillStyle = '#ffd23f'; cx.fillRect(x, 686, 55 * Math.max(0, Math.min(1, fill*3 - i)), 30); }
+    cx.strokeStyle = hot ? '#fff09a' : on ? '#7df9ff' : '#655aa0'; cx.lineWidth = 2; cx.strokeRect(x, 686, 55, 30);
+    if (on) {
+      const who = P.icons[i] || 'cow', [w, h] = who === 'cow' ? [56,44] : [48,36], im = IMG[who];
+      if (im && im.width) cx.drawImage(im, 0, 0, w, h, Math.round(x + 27 - w*0.32), Math.round(701 - h*0.32), w*0.64, h*0.64);
+    }
+  }
   let x = 946 - list.reduce((t, b) => t + b[1] + 2, 0);
   list.slice(0, count).forEach(([frame, w]) => { icon(frame, x + w/2 - 16); x += w + 2; });
 }
@@ -245,6 +254,10 @@ function drawGame() {
     if (e.kind === 'rooster') { cx.fillStyle = '#400'; cx.fillRect(330, 669, 300, 5); cx.fillStyle = '#ff3b6b'; cx.fillRect(330, 669, 300*e.hp/e.max, 5); }
   });
   if (g.state !== 'dying') add(h.y, () => {
+    if (P.superT > 0 && (P.superT > 2 || Math.floor(g.t*8)%2)) {
+      orb(h.x, h.y, 50 + Math.sin(g.t*18)*7, 0.75);
+      for (let i = 0; i < 6; i++) { const a = g.t*5 + i*1.05; cx.fillStyle = i%2 ? '#fff' : '#ffd23f'; cx.fillRect(h.x + Math.cos(a)*28 - 2, h.y + Math.sin(a)*20 - 2, 4, 4); }
+    }
     const dizzy = h.dizzy > 0, shove = h.pushing;
     cx.strokeStyle = dizzy ? '#7df9ff' : '#ffd23f'; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(h.x, h.y+13, 15, 5, 0, 0, 7); cx.stroke();
     if (h.inv > 0 && g.state === 'play' && Math.floor(t*10)%2) cx.globalAlpha = 0.4;   /* safe for a moment */
@@ -286,7 +299,7 @@ function drawGame() {
   for (const f of g.fx) {
     if (f.type === 'text') plate([[f.text, f.x, f.y - 16 - f.t*30, f.text.length > 12 ? 16 : 12, '#ffd23f']], 6);
     else if (f.type === 'henDie') { if (f.t < 0.57) sprite(gunName(P.level), 'die', Math.min(7, Math.floor(f.t*14)), f.x, f.y, f.face < 0); }
-    else if (f.t < 0.5) sprite(f.type, 'die', Math.min(7, Math.floor(f.t*16)), f.x, f.y, false);
+    else if (f.type !== 'soak' && f.type !== 'surge' && f.t < 0.5) sprite(f.type, 'die', Math.min(7, Math.floor(f.t*16)), f.x, f.y, false);
   }
   if (boxes) {
     cx.strokeStyle = '#0f0'; cx.lineWidth = 1;
@@ -311,12 +324,43 @@ function drawGame() {
   }
   if (paused) { cx.fillStyle = 'rgba(0,0,0,.6)'; cx.fillRect(0,60,960,618); plate([['PAUSED', 480, 330, 33, '#fff'], ['PRESS P', 480, 390, 16, '#fff']], 20); }
 }
+/* rescue energy: sparks pour from the animal into the hen, then a ball of it drops into the meter */
+function powerFx() {
+  const g = game, h = g.hen;
+  cx.save(); cx.globalCompositeOperation = 'lighter';
+  for (const f of g.fx) {
+    if (f.type === 'soak') {
+      if (f.t < 0.4) for (let i = 0; i < 18; i++) {
+        const k = Math.max(0, Math.min(1, f.t/0.4*1.5 - i/36)), a = i*2.4, r = 40*(1-k)*Math.min(1, k*5);
+        const x = f.x + (h.x - f.x)*k + Math.cos(a)*r, y = f.y + (h.y - f.y)*k + Math.sin(a)*r;
+        cx.fillStyle = i % 3 ? '#ffd23f' : '#fff'; cx.fillRect(x-3, y-3, 6, 6);
+      }
+      if (f.t > 0.3 && f.t < 0.45) orb(h.x, h.y, 34, 0.8);
+      const k = (f.t - 0.38) / 0.34, sx = 430 + f.slot*59, sy = 701;
+      if (k >= 0 && k < 1) for (let t = 0; t < 6; t++) {
+        const q = Math.max(0, k - t*0.05), e = q*q;
+        orb(h.x + (sx - h.x)*e, h.y + (sy - h.y)*e - Math.sin(q*Math.PI)*80, 18 - t*2.4, 1 - t*0.15);
+      }
+      if (k >= 1 && k < 1.6) orb(sx, sy, 24 + (k-1)*60, 1.6 - k);
+    } else if (f.type === 'surge') {
+      cx.strokeStyle = 'rgba(255,210,63,' + (1 - f.t/0.9) + ')'; cx.lineWidth = 10*(1 - f.t/0.9) + 2;
+      for (const d of [0, 70]) { cx.beginPath(); cx.arc(h.x, h.y, Math.max(1, f.t*620 - d), 0, 7); cx.stroke(); }
+      if (f.t < 0.12) { cx.fillStyle = 'rgba(255,220,90,.5)'; cx.fillRect(0, 60, 960, 618); }
+    }
+  }
+  cx.restore();
+}
+function orb(x, y, r, a) {
+  const grad = cx.createRadialGradient(x, y, 0, x, y, Math.max(1, r));
+  grad.addColorStop(0, 'rgba(255,255,255,' + a + ')'); grad.addColorStop(0.4, 'rgba(255,210,63,' + a*0.85 + ')'); grad.addColorStop(1, 'rgba(255,150,0,0)');
+  cx.fillStyle = grad; cx.beginPath(); cx.arc(x, y, Math.max(1, r), 0, 7); cx.fill();
+}
 function gunName(level) { return ['rookie','twin','spread'][MC.gunLevel(level)-1]; }
 
 function frame() {
   cx.drawImage(bg, 0, 0);
   if (mode === 'story' || mode === 'gag') { Story.draw(); return; }      /* full screen, no scores */
-  if (mode === 'game') drawGame();
+  if (mode === 'game') { drawGame(); powerFx(); }
   else if (mode === 'title') {
     text('MURDER', 480, 140, 60, '#ffd23f'); text('CHICKENS', 480, 215, 60, '#ffd23f');
     const f = Math.floor(performance.now()/130) % 4;
