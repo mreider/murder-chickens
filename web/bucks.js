@@ -21,20 +21,20 @@ function history(now, hours) {
   return out;
 }
 var NEWS = [
-  "Cow abducted in broad daylight. Daylight also missing.",
-  "Chicken Buck doubles overnight. Holder now has two.",
-  "Rug pulled. Investigators find a smaller rug underneath.",
-  "Farmer counts cows to fall asleep. Wakes up two short.",
-  "Search party for missing cow abducted. Second search party goes home early.",
-  "UFO spotted by man who wasn't looking. He says that's the trick.",
-  "Hen lays blank egg. Says it's still a draft.",
-  "Man sells half a Buck. Can't remember which half.",
-  "Fox cleared of all charges. Witnesses unavailable, delicious.",
-  "Audit finds all the money. This is a problem, as there wasn't any.",
-  "Aliens return identical twin cow. Say they already have one.",
-  "Barn clock stolen. Thieves expected to serve time.",
-  "Bank run at chicken coop. Nobody gets far. It's fenced.",
-  "Scientists confirm egg came first. Chicken disqualified for lateness."];
+  "Scientists confirm egg came first.",
+  "Cow abducted in broad daylight, daylight also missing.",
+  "Chicken Buck doubles, holder now has two.",
+  "Investigators find smaller rug under pulled rug.",
+  "Farmer counting cows to fall asleep wakes up two short.",
+  "Search party for missing cow also abducted.",
+  "UFO spotted by man who wasn't looking.",
+  "Hen lays blank egg, calls it a draft.",
+  "Man sells half a Buck, forgets which half.",
+  "Fox cleared after witnesses found delicious.",
+  "Audit finds all the money, none of which exists.",
+  "Aliens return identical twin cow, already had one.",
+  "Barn clock thieves expected to serve time.",
+  "Bank run at chicken coop stopped by fence."];
 function headlines(now, n) {
   var out = [], h = Math.floor(now / HOUR), used = {};
   for (var k = 0; out.length < n && k < 60; k++) { var i = Math.floor(hash(h - k) * NEWS.length); if (!used[i]) { used[i] = 1; out.push(NEWS[i]); } }
