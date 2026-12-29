@@ -103,7 +103,7 @@ let players = 1, gags = new Set(), padWas = true;
 function opening(n) { players = n; Story.start('intro'); mode = 'story'; }
 function endStory() { down.clear(); if (mode === 'story') start(players); else mode = 'game'; }
 function finish() {
-  /* one Murderchicken Buck (a parody, see bucks.html) for every 1,000 points */
+  /* one Chicken Buck (a parody, see bucks.html) for every 1,000 points */
   try { const won = game.players.reduce((a,p) => a + Math.floor(p.score/1000), 0); localStorage.setItem('mc-bucks', (Number(localStorage.getItem('mc-bucks')) || 0) + won); } catch (e) {}
   queue = game.players.map((p,i)=>({ player:i+1, s:p.score })).filter(q => q.s > scores[scores.length-1].s);
   nextEntry();
@@ -358,7 +358,7 @@ function loop(now) {
 window.__mc = { start, get game() { return game; } };
 requestAnimationFrame(loop);
 </script>
-<a href="bucks.html" style="position:fixed;right:10px;bottom:6px;color:#8c86c8;font:12px monospace">Murderchicken Bucks</a>
+<div style="position:fixed;right:10px;bottom:6px;font:12px monospace"><a href="bucks.html" style="color:#8c86c8">Chicken Bucks</a> &nbsp; <a href="about.html" style="color:#8c86c8">About</a></div>
 <script src="story.js"></script>
 </body>
 </html>

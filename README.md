@@ -25,6 +25,6 @@ Add these under Settings, Secrets and variables, Actions:
 - `CLOUDFLARE_API_TOKEN` (the "Edit Cloudflare Workers" token template)
 - `CLOUDFLARE_ACCOUNT_ID`
 
-## Murderchicken Bucks
+## Chicken Bucks
 
 A parody market at `/bucks` with a made-up price in eggs and a small API (`/api/price`, `/api/history?hours=24`). It is not a cryptocurrency. There is no blockchain and no money value.
