@@ -20,6 +20,8 @@
   .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; margin-top:10px; }
   .k { color:#8c86c8; font-size:12px; } ul { margin:0; padding-left:18px; }
   .fox { margin-top:28px; color:#ffd23f; }
+  input, select { font:inherit; background:#0c0a1c; color:#e8e6ff; border:1px solid #655aa0; border-radius:6px; padding:3px 6px; max-width:100%; }
+  form label { display:inline-block; margin:4px 12px 4px 0; }
 </style>
 </head>
 <body>
@@ -45,10 +47,32 @@
 
   <h2>Chicken wallet</h2>
   <div class="box">
-    <div id="code" style="font-size:20px"></div>
-    <div><b id="balance">0</b> Bucks, worth <b id="worth">0</b> eggs</div>
-    <div class="k">You earn 1 Buck for every 1,000 points in the game. It is saved in this browser only. It can't be bought, sold, sent or cashed out.</div>
+    <button id="openw">Open a wallet</button>
+    <div id="mine" hidden>
+      <div id="code" style="font-size:20px"></div>
+      <div><b id="balance">0</b> Bucks, worth <b id="worth">0</b> eggs</div>
+      <div class="k">Give friends your code so they can send to you. Your key stays in this browser.</div>
+    </div>
+    <div class="k" id="practice" hidden>Practice wallet: a test copy in this browser with 1,000 pretend Bucks. <button id="goose">Send me a test goose</button></div>
+    <div id="msg" role="status" style="color:#ffd23f"></div>
   </div>
+
+  <h2>Shop</h2>
+  <div class="grid" id="shop"></div>
+
+  <h2>Send to a friend</h2>
+  <form class="box" id="send">
+    <label>Their code <input id="to" placeholder="HEN-XXXXXX-EGGS" maxlength="15" required></label>
+    <label>Send <select id="what"></select></label>
+    <label id="amtl">Bucks <input id="amt" type="number" min="1" step="1" value="5"></label>
+    <label>Note <select id="note"></select></label>
+    <button>Send by goose</button>
+  </form>
+
+  <h2>Ledger</h2>
+  <div class="box"><ul id="ledger"></ul></div>
+  <h2>Rich list</h2>
+  <div class="box"><ol id="rich"></ol></div>
 
   <h2>News</h2>
   <div class="box"><ul id="news"></ul></div>
@@ -65,23 +89,68 @@
 
   <h2>API</h2>
   <div class="box">
-    <div>On murderchickens.fyi: <code>/api/price</code> and <code>/api/history?hours=24</code></div>
-    <div class="k">Every response says it is a parody and has no money value.</div>
+    <div>On murderchickens.fyi: <code>/api/price</code>, <code>/api/history?hours=24</code>, <code>/api/ledger</code> and <code>/api/wallet/CODE</code></div>
+    <div>With your key: <code>POST /api/send</code> {"to":"CODE","amount":5}</div>
+    <div class="k">Bucks have no money value and can't be bought or cashed out.</div>
   </div>
 
   <p class="fox" id="notice"></p>
 </main>
 <script src="bucks.js"></script>
+<script src="bank.js"></script>
+<script src="wallet.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 let hours = 24;
-function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-function wallet() {
-  let c = load('mc-wallet');
-  if (!c) { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; c = 'HEN-' + Array.from({length:4}, () => A[Math.floor(Math.random()*A.length)]).join('') + '-EGGS'; save('mc-wallet', c); }
-  return c;
+let me = null;
+function el(tag, text, parent) { const e = document.createElement(tag); e.textContent = text; if (parent) parent.appendChild(e); return e; }
+function say(t) { $('msg').textContent = t; }
+function paint() {
+  if (me) {
+    $('openw').hidden = true; $('mine').hidden = false;
+    $('code').textContent = me.code; $('balance').textContent = me.balance;
+    $('worth').textContent = (me.balance * Bucks.price(Date.now())).toFixed(4);
+  }
+  const worn = Wallet.worn(), shop = $('shop'); shop.textContent = '';
+  for (const [id, it] of Object.entries(CB.ITEMS)) {
+    const card = el('div', '', shop); card.className = 'box'; el('div', it.name, card); el('div', it.price + ' Bucks', card).className = 'k';
+    const owned = me && me.items.includes(id), on = worn[it.kind] === id;
+    const b = el('button', owned ? (on ? 'Take off' : 'Use') : 'Buy', card);
+    b.onclick = () => owned ? (Wallet.wear(it.kind, on ? null : id), paint()) : act(async () => { me = await Wallet.call('POST', '/api/buy', { item: id }); Wallet.wear(it.kind, id); say(it.name + ' is yours.'); });
+  }
 }
+async function lists() {
+  try {
+    const d = await Wallet.call('GET', '/api/ledger'), l = $('ledger'), r = $('rich'); l.textContent = ''; r.textContent = '';
+    d.entries.slice(0, 10).forEach(e => el('li', e.from + ' sent ' + (e.item ? CB.ITEMS[e.item].name : e.amount + ' Bucks') + ' to ' + e.to, l));
+    d.rich.forEach(w => el('li', w.code + ': ' + w.balance, r));
+    if (!d.entries.length) el('li', 'Nothing sent yet.', l);
+  } catch (e) { say(e.message); }
+}
+/* every button goes through here so errors are shown in one place */
+async function act(fn) {
+  say('');
+  try { if (!me) me = await Wallet.open(); await fn(); } catch (e) { say(e.message); }
+  paint(); lists();
+}
+$('openw').onclick = () => act(async () => {});
+$('goose').onclick = () => act(async () => { await Wallet.testGoose(); me = await Wallet.call('GET', '/api/me'); say('A goose is on the way. Start a game.'); });
+CB.NOTES.forEach((n, i) => el('option', n, $('note')).value = i);
+el('option', 'Bucks', $('what')).value = '';
+for (const [id, it] of Object.entries(CB.ITEMS)) el('option', it.name + ' (' + it.price + ')', $('what')).value = id;
+$('what').onchange = () => { $('amtl').hidden = !!$('what').value; };
+$('send').onsubmit = ev => {
+  ev.preventDefault();
+  act(async () => {
+    const body = { to: $('to').value.trim().toUpperCase(), note: Number($('note').value), id: Date.now() + '-' + Math.random().toString(36).slice(2) };
+    if ($('what').value) body.item = $('what').value; else body.amount = Number($('amt').value);
+    me = await Wallet.call('POST', '/api/send', body); say('Sent. The goose has it.');
+  });
+};
+(async () => {
+  $('practice').hidden = (await Wallet.mode()) !== 'practice';
+  if (await Wallet.has()) await act(async () => {}); else { paint(); lists(); }
+})();
 function chart(points) {
   const cv = $('chart'), c = cv.getContext('2d'), W = cv.width, H = cv.height, v = points.map(p => p[1]);
   const lo = Math.min(...v) * 0.96, hi = Math.max(...v) * 1.04, X = i => i/(v.length-1)*(W-150), Y = p => H-24-(p-lo)/(hi-lo)*(H-48);
@@ -92,14 +161,14 @@ function chart(points) {
   c.lineTo(X(v.length-1), H); c.lineTo(0, H); c.globalAlpha = 0.14; c.fillStyle = col; c.fill(); c.globalAlpha = 1;
 }
 function tick() {
-  const now = Date.now(), q = Bucks.quote(now), bal = Number(load('mc-bucks')) || 0;
+  const now = Date.now(), q = Bucks.quote(now);
   $('price').textContent = q.price_eggs.toFixed(5);
   $('change').textContent = (q.change_24h_pct >= 0 ? '▲ ' : '▼ ') + Math.abs(q.change_24h_pct) + '% today';
   $('change').className = q.change_24h_pct >= 0 ? 'up' : 'down';
   $('cap').textContent = (q.price_eggs * 1000000).toFixed(0) + ' eggs';
   const left = new Date(q.next_rug_pull) - now;
   $('rug').textContent = Math.floor(left/864e5) + 'd ' + Math.floor(left%864e5/36e5) + 'h ' + Math.floor(left%36e5/6e4) + 'm';
-  $('code').textContent = wallet(); $('balance').textContent = bal; $('worth').textContent = (bal * q.price_eggs).toFixed(4);
+  if (me) $('worth').textContent = (me.balance * q.price_eggs).toFixed(4);
   $('news').innerHTML = Bucks.headlines(now, 4).map(h => '<li>' + h + '</li>').join('');
   $('notice').textContent = q.notice;
   chart(Bucks.history(now, hours));

@@ -103,10 +103,10 @@ function start(n) { game = MC.newGame(n); mode = 'game'; paused = false; gags = 
 let players = 1, gags = new Set(), padWas = true;
 /* press 1 or 2: the story first, any key skips it */
 function opening(n) { players = n; Story.start('intro'); mode = 'story'; }
-function endStory() { down.clear(); if (mode === 'story') start(players); else mode = 'game'; }
+function endStory() { down.clear(); if (mode === 'story') { start(players); checkMail(); } else mode = 'game'; }
 function finish() {
   /* one Chicken Buck (a parody, see bucks.html) for every 1,000 points */
-  try { const won = game.players.reduce((a,p) => a + Math.floor(p.score/1000), 0); localStorage.setItem('mc-bucks', (Number(localStorage.getItem('mc-bucks')) || 0) + won); } catch (e) {}
+  Wallet.earn(game.players.reduce((a,p) => a + p.score, 0));
   queue = game.players.map((p,i)=>({ player:i+1, s:p.score })).filter(q => q.s > scores[scores.length-1].s);
   nextEntry();
 }
@@ -265,6 +265,7 @@ function drawGame() {
     sprite(gunName(P.level), h.shoot > 0 ? 'attack' : h.moving ? 'walk' : 'idle', f4(h.shoot > 0 ? 16 : shove ? 5 : 14),
       h.x + (shove ? (flip ? -2 : 2) : 0), h.y + (shove ? 2 : 0), flip);
     cx.globalAlpha = 1;
+    Extras.hat(cx, Wallet.worn().hat, h.x, h.y, flip ? -1 : 1);
     if (P.superT > 0) { cx.strokeStyle = f2(12) ? '#ffd23f' : '#fff'; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(h.x, h.y-4, 24, 26, 0, 0, 7); cx.stroke(); }
     if (h.bucket > 0 && (h.bucket > 2 || f2(8))) bucketHat(Math.round(h.x + (flip ? -5 : 5)), Math.round(h.y - 22));
     if (dizzy) for (let i=0;i<3;i++) { const a = t*9 + i*2.1; cx.fillStyle = i%2 ? '#ffd23f' : '#fff'; cx.fillRect(h.x+Math.cos(a)*17-2, h.y-24+Math.sin(a)*5-2, 4, 4); }
@@ -285,7 +286,8 @@ function drawGame() {
     sprite('scout', u.hurt > 0 ? 'hurt' : 'idle', u.hurt > 0 ? 0 : f4(10), u.x, u.y, false);
     if (u.cargo && f2(8)) { cx.fillStyle = '#ff2b3f'; cx.fillRect(u.x-30, u.y-2, 5, 5); cx.fillRect(u.x+25, u.y-2, 5, 5); }
   }
-  for (const b of g.bolts) { cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); cx.fillStyle = '#ff3b6b'; cx.fillRect(-10,-2,13,4); cx.fillStyle = '#fff'; cx.fillRect(-5,-1,9,2); cx.restore(); }
+  const worn = Wallet.worn();
+  g.bolts.forEach((b, i) => { cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); Extras.bolt(cx, worn.paint, g.t, i); cx.restore(); });
   for (const s of g.shots) { cx.fillStyle = '#5cff8f'; cx.beginPath(); cx.arc(s.x,s.y,s.r+1,0,7); cx.fill(); cx.fillStyle = '#fff'; cx.fillRect(s.x-1,s.y-1,3,3); }
   if (L.bucket && (L.bucket.t > 2.5 || f2(8))) { bucketHat(Math.round(L.bucket.x), Math.round(L.bucket.y)); }
   /* corn is drawn over everything so you can duck into it */
@@ -355,12 +357,32 @@ function orb(x, y, r, a) {
   grad.addColorStop(0, 'rgba(255,255,255,' + a + ')'); grad.addColorStop(0.4, 'rgba(255,210,63,' + a*0.85 + ')'); grad.addColorStop(1, 'rgba(255,150,0,0)');
   cx.fillStyle = grad; cx.beginPath(); cx.arc(x, y, Math.max(1, r), 0, 7); cx.fill();
 }
+/* a friend sent something: the goose brings it at the start of your game */
+let parcels = [], gooseT = 0;
+async function checkMail() {
+  try {
+    if (!(await Wallet.has())) return;
+    const me = await Wallet.call('GET', '/api/me');
+    if (!me.inbox.length) return;
+    parcels = me.inbox; gooseT = 0; await Wallet.call('POST', '/api/ack');
+  } catch (e) {}
+}
+function extrasFx() {
+  if (Wallet.worn().cow) Extras.judge(cx, IMG.cow, 668, 701, game.t);
+  if (!parcels.length || paused) return;
+  gooseT += 1/60;
+  const p = parcels[0], x = -40 + gooseT * 130, tx = Math.max(200, Math.min(760, x));
+  Extras.goose(cx, x, 138, gooseT);
+  const what = p.item ? CB.ITEMS[p.item].name : p.amount + ' Bucks';
+  plate([[what + ' from ' + p.from, tx, 70, 10, '#ffd23f'], [p.note, tx, 88, 10, '#fff']], 6);
+  if (x > 1000) { parcels.shift(); gooseT = 0; }
+}
 function gunName(level) { return ['rookie','twin','spread'][MC.gunLevel(level)-1]; }
 
 function frame() {
   cx.drawImage(bg, 0, 0);
   if (mode === 'story' || mode === 'gag') { Story.draw(); return; }      /* full screen, no scores */
-  if (mode === 'game') { drawGame(); powerFx(); }
+  if (mode === 'game') { drawGame(); powerFx(); extrasFx(); }
   else if (mode === 'title') {
     text('MURDER', 480, 140, 60, '#ffd23f'); text('CHICKENS', 480, 215, 60, '#ffd23f');
     const f = Math.floor(performance.now()/130) % 4;
@@ -403,6 +425,9 @@ window.__mc = { start, get game() { return game; } };
 requestAnimationFrame(loop);
 </script>
 <div style="position:fixed;right:10px;bottom:6px;font:12px monospace"><a href="bucks.html" style="color:#8c86c8">Chicken Bucks</a> &nbsp; <a href="about.html" style="color:#8c86c8">About</a></div>
+<script src="bank.js"></script>
+<script src="wallet.js"></script>
+<script src="extras.js"></script>
 <script src="story.js"></script>
 </body>
 </html>

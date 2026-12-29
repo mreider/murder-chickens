@@ -4,6 +4,8 @@
   "compatibility_date": "2026-12-29",
   "main": "src/worker.js",
   "assets": { "directory": "./web" },
+  "durable_objects": { "bindings": [{ "name": "BANK", "class_name": "Bank" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Bank"] }],
   "workers_dev": true,
   "routes": [
     { "pattern": "murderchickens.fyi", "custom_domain": true },

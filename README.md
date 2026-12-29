@@ -27,4 +27,9 @@ Add these under Settings, Secrets and variables, Actions:
 
 ## Chicken Bucks
 
-A parody market at `/bucks` with a made-up price in eggs and a small API (`/api/price`, `/api/history?hours=24`). It is not a cryptocurrency. There is no blockchain and no money value.
+A parody market at `/bucks` with a made-up price in eggs, a shop of looks-only extras and transfers between players. It is not a cryptocurrency. There is no blockchain, no money value, and nothing can be bought or cashed out.
+
+- Rules and limits: `web/bank.js`, run by a Durable Object (`src/worker.js`)
+- Open: `/api/price`, `/api/history?hours=24`, `/api/ledger`, `/api/wallet/CODE`
+- With a wallet key (`Authorization: Bearer ...`): `/api/me`, `/api/earn`, `/api/buy`, `/api/send`
+- Tests: `node tests/bank.js`
