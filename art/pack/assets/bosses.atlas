@@ -1,0 +1,459 @@
+animations {
+  id: "rooster_idle"
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "rooster_walk"
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "rooster_attack"
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "rooster_hurt"
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "rooster_die"
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "rooster_spawn"
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/rooster/rooster_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "mother_idle"
+  images {
+    image: "/assets/sprites/bosses/mother/mother_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "mother_walk"
+  images {
+    image: "/assets/sprites/bosses/mother/mother_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "mother_attack"
+  images {
+    image: "/assets/sprites/bosses/mother/mother_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "mother_hurt"
+  images {
+    image: "/assets/sprites/bosses/mother/mother_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "mother_die"
+  images {
+    image: "/assets/sprites/bosses/mother/mother_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "mother_spawn"
+  images {
+    image: "/assets/sprites/bosses/mother/mother_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mother/mother_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "mecha_idle"
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "mecha_walk"
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "mecha_attack"
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "mecha_hurt"
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "mecha_die"
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "mecha_spawn"
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/mecha/mecha_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "farmer_boss_idle"
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "farmer_boss_walk"
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "farmer_boss_attack"
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "farmer_boss_hurt"
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "farmer_boss_die"
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "farmer_boss_spawn"
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/bosses/farmer_boss/farmer_boss_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+margin: 0
+extrude_borders: 2
+inner_padding: 0

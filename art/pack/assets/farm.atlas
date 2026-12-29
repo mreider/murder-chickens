@@ -1,0 +1,62 @@
+animations {
+  id: "cow_idle"
+  images {
+    image: "/assets/sprites/farm/cow/cow_idle_0.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "cow_walk"
+  images {
+    image: "/assets/sprites/farm/cow/cow_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/farm/cow/cow_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/farm/cow/cow_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/farm/cow/cow_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "cow_beamed"
+  images {
+    image: "/assets/sprites/farm/cow/cow_beamed_0.png"
+  }
+  images {
+    image: "/assets/sprites/farm/cow/cow_beamed_1.png"
+  }
+  images {
+    image: "/assets/sprites/farm/cow/cow_beamed_2.png"
+  }
+  images {
+    image: "/assets/sprites/farm/cow/cow_beamed_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+}
+animations {
+  id: "farmer_run"
+  images {
+    image: "/assets/sprites/farm/farmer/farmer_run_0.png"
+  }
+  images {
+    image: "/assets/sprites/farm/farmer/farmer_run_1.png"
+  }
+  images {
+    image: "/assets/sprites/farm/farmer/farmer_run_2.png"
+  }
+  images {
+    image: "/assets/sprites/farm/farmer/farmer_run_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+margin: 0
+extrude_borders: 2
+inner_padding: 0

@@ -1,0 +1,101 @@
+animations {
+  id: "bolt"
+  images {
+    image: "/assets/sprites/fx/fx/bolt_0.png"
+  }
+  images {
+    image: "/assets/sprites/fx/fx/bolt_1.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 12
+}
+animations {
+  id: "pierce"
+  images {
+    image: "/assets/sprites/fx/fx/pierce_0.png"
+  }
+  images {
+    image: "/assets/sprites/fx/fx/pierce_1.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 12
+}
+animations {
+  id: "enemy_bolt"
+  images {
+    image: "/assets/sprites/fx/fx/enemy_bolt_0.png"
+  }
+  images {
+    image: "/assets/sprites/fx/fx/enemy_bolt_1.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 12
+}
+animations {
+  id: "acid"
+  images {
+    image: "/assets/sprites/fx/fx/acid_0.png"
+  }
+  images {
+    image: "/assets/sprites/fx/fx/acid_1.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 8
+}
+animations {
+  id: "mine"
+  images {
+    image: "/assets/sprites/fx/fx/mine_0.png"
+  }
+  images {
+    image: "/assets/sprites/fx/fx/mine_1.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 4
+}
+animations {
+  id: "rocket_egg"
+  images {
+    image: "/assets/sprites/fx/fx/rocket_egg_0.png"
+  }
+  images {
+    image: "/assets/sprites/fx/fx/rocket_egg_1.png"
+  }
+  images {
+    image: "/assets/sprites/fx/fx/rocket_egg_2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 12
+}
+animations {
+  id: "explosion"
+  images {
+    image: "/assets/sprites/fx/fx/explosion_0.png"
+  }
+  images {
+    image: "/assets/sprites/fx/fx/explosion_1.png"
+  }
+  images {
+    image: "/assets/sprites/fx/fx/explosion_2.png"
+  }
+  images {
+    image: "/assets/sprites/fx/fx/explosion_3.png"
+  }
+  images {
+    image: "/assets/sprites/fx/fx/explosion_4.png"
+  }
+  images {
+    image: "/assets/sprites/fx/fx/explosion_5.png"
+  }
+  images {
+    image: "/assets/sprites/fx/fx/explosion_6.png"
+  }
+  images {
+    image: "/assets/sprites/fx/fx/explosion_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 16
+}
+margin: 0
+extrude_borders: 2
+inner_padding: 0
