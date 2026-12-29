@@ -21,20 +21,20 @@ function history(now, hours) {
   return out;
 }
 var NEWS = [
-  "I bought one Chicken Buck. Now I have one.",
-  "I wrote my wallet code on an egg. Then I had breakfast.",
-  "Someone stole my wallet. Now we both have nothing.",
-  "I diversified. Now I have two kinds of nothing.",
-  "I mined for three days. It turned out to be a regular hole.",
-  "A fox offered to watch my Bucks. He hasn't blinked.",
-  "I kept my savings in a hen. She crossed the road.",
-  "I tried to cash out. The cashier was a goat. He ate the receipt.",
-  "The price is 0.004 eggs. Nobody can make change.",
-  "I asked a cow about the market. She was taken mid-sentence.",
-  "I sold at the top. It was a very short table.",
-  "My Bucks are in cold storage. Next to the eggs. I keep mixing them up.",
-  "I bought the dip. It was guacamole.",
-  "I have a chicken that lays money. Unfortunately, he's a rooster."];
+  "Cow abducted in broad daylight. Daylight also missing.",
+  "Chicken Buck doubles overnight. Holder now has two.",
+  "Rug pulled. Investigators find a smaller rug underneath.",
+  "Farmer counts cows to fall asleep. Wakes up two short.",
+  "Search party for missing cow abducted. Second search party goes home early.",
+  "UFO spotted by man who wasn't looking. He says that's the trick.",
+  "Hen lays blank egg. Says it's still a draft.",
+  "Man sells half a Buck. Can't remember which half.",
+  "Fox cleared of all charges. Witnesses unavailable, delicious.",
+  "Audit finds all the money. This is a problem, as there wasn't any.",
+  "Aliens return identical twin cow. Say they already have one.",
+  "Barn clock stolen. Thieves expected to serve time.",
+  "Bank run at chicken coop. Nobody gets far. It's fenced.",
+  "Scientists confirm egg came first. Chicken disqualified for lateness."];
 function headlines(now, n) {
   var out = [], h = Math.floor(now / HOUR), used = {};
   for (var k = 0; out.length < n && k < 60; k++) { var i = Math.floor(hash(h - k) * NEWS.length); if (!used[i]) { used[i] = 1; out.push(NEWS[i]); } }
