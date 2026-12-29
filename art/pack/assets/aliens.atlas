@@ -1,0 +1,687 @@
+animations {
+  id: "grunt_idle"
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "grunt_walk"
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "grunt_attack"
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "grunt_hurt"
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "grunt_die"
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "grunt_spawn"
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/grunt/grunt_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "snatcher_idle"
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "snatcher_walk"
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "snatcher_attack"
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "snatcher_hurt"
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "snatcher_die"
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "snatcher_spawn"
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/snatcher/snatcher_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "brute_idle"
+  images {
+    image: "/assets/sprites/aliens/brute/brute_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "brute_walk"
+  images {
+    image: "/assets/sprites/aliens/brute/brute_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "brute_attack"
+  images {
+    image: "/assets/sprites/aliens/brute/brute_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "brute_hurt"
+  images {
+    image: "/assets/sprites/aliens/brute/brute_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "brute_die"
+  images {
+    image: "/assets/sprites/aliens/brute/brute_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "brute_spawn"
+  images {
+    image: "/assets/sprites/aliens/brute/brute_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/brute/brute_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "spitter_idle"
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "spitter_walk"
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "spitter_attack"
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "spitter_hurt"
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "spitter_die"
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "spitter_spawn"
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/spitter/spitter_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "probe_idle"
+  images {
+    image: "/assets/sprites/aliens/probe/probe_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "probe_walk"
+  images {
+    image: "/assets/sprites/aliens/probe/probe_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "probe_attack"
+  images {
+    image: "/assets/sprites/aliens/probe/probe_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "probe_hurt"
+  images {
+    image: "/assets/sprites/aliens/probe/probe_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "probe_die"
+  images {
+    image: "/assets/sprites/aliens/probe/probe_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "probe_spawn"
+  images {
+    image: "/assets/sprites/aliens/probe/probe_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/probe/probe_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "tinbull_idle"
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "tinbull_walk"
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "tinbull_attack"
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "tinbull_hurt"
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "tinbull_die"
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "tinbull_spawn"
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/aliens/tinbull/tinbull_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+margin: 0
+extrude_borders: 2
+inner_padding: 0

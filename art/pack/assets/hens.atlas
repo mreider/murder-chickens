@@ -1,0 +1,801 @@
+animations {
+  id: "rookie_idle"
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "rookie_walk"
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "rookie_attack"
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "rookie_hurt"
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "rookie_die"
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "rookie_spawn"
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rookie/rookie_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "twin_idle"
+  images {
+    image: "/assets/sprites/hens/twin/twin_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "twin_walk"
+  images {
+    image: "/assets/sprites/hens/twin/twin_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "twin_attack"
+  images {
+    image: "/assets/sprites/hens/twin/twin_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "twin_hurt"
+  images {
+    image: "/assets/sprites/hens/twin/twin_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "twin_die"
+  images {
+    image: "/assets/sprites/hens/twin/twin_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "twin_spawn"
+  images {
+    image: "/assets/sprites/hens/twin/twin_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/hens/twin/twin_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "thigh_idle"
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "thigh_walk"
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "thigh_attack"
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "thigh_hurt"
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "thigh_die"
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "thigh_spawn"
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/hens/thigh/thigh_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "spread_idle"
+  images {
+    image: "/assets/sprites/hens/spread/spread_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "spread_walk"
+  images {
+    image: "/assets/sprites/hens/spread/spread_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "spread_attack"
+  images {
+    image: "/assets/sprites/hens/spread/spread_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "spread_hurt"
+  images {
+    image: "/assets/sprites/hens/spread/spread_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "spread_die"
+  images {
+    image: "/assets/sprites/hens/spread/spread_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "spread_spawn"
+  images {
+    image: "/assets/sprites/hens/spread/spread_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/hens/spread/spread_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "armored_idle"
+  images {
+    image: "/assets/sprites/hens/armored/armored_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "armored_walk"
+  images {
+    image: "/assets/sprites/hens/armored/armored_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "armored_attack"
+  images {
+    image: "/assets/sprites/hens/armored/armored_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "armored_hurt"
+  images {
+    image: "/assets/sprites/hens/armored/armored_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "armored_die"
+  images {
+    image: "/assets/sprites/hens/armored/armored_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "armored_spawn"
+  images {
+    image: "/assets/sprites/hens/armored/armored_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/hens/armored/armored_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "piercer_idle"
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "piercer_walk"
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "piercer_attack"
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "piercer_hurt"
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "piercer_die"
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "piercer_spawn"
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/hens/piercer/piercer_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "rocket_idle"
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "rocket_walk"
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "rocket_attack"
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "rocket_hurt"
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "rocket_die"
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "rocket_spawn"
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/hens/rocket/rocket_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+margin: 0
+extrude_borders: 2
+inner_padding: 0

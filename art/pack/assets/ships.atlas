@@ -1,0 +1,345 @@
+animations {
+  id: "scout_idle"
+  images {
+    image: "/assets/sprites/ships/scout/scout_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "scout_walk"
+  images {
+    image: "/assets/sprites/ships/scout/scout_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "scout_attack"
+  images {
+    image: "/assets/sprites/ships/scout/scout_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "scout_hurt"
+  images {
+    image: "/assets/sprites/ships/scout/scout_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "scout_die"
+  images {
+    image: "/assets/sprites/ships/scout/scout_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "scout_spawn"
+  images {
+    image: "/assets/sprites/ships/scout/scout_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/ships/scout/scout_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "raider_idle"
+  images {
+    image: "/assets/sprites/ships/raider/raider_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "raider_walk"
+  images {
+    image: "/assets/sprites/ships/raider/raider_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "raider_attack"
+  images {
+    image: "/assets/sprites/ships/raider/raider_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "raider_hurt"
+  images {
+    image: "/assets/sprites/ships/raider/raider_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "raider_die"
+  images {
+    image: "/assets/sprites/ships/raider/raider_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "raider_spawn"
+  images {
+    image: "/assets/sprites/ships/raider/raider_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/ships/raider/raider_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "bomber_idle"
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_idle_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_idle_1.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_idle_2.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_idle_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 6
+}
+animations {
+  id: "bomber_walk"
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_walk_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_walk_1.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_walk_2.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_walk_3.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+  fps: 10
+}
+animations {
+  id: "bomber_attack"
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_attack_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_attack_1.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_attack_2.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_attack_3.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "bomber_hurt"
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_hurt_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_hurt_1.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 12
+}
+animations {
+  id: "bomber_die"
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_die_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_die_1.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_die_2.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_die_3.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_die_4.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_die_5.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_die_6.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_die_7.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+animations {
+  id: "bomber_spawn"
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_spawn_0.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_spawn_1.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_spawn_2.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_spawn_3.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_spawn_4.png"
+  }
+  images {
+    image: "/assets/sprites/ships/bomber/bomber_spawn_5.png"
+  }
+  playback: PLAYBACK_ONCE_FORWARD
+  fps: 14
+}
+margin: 0
+extrude_borders: 2
+inner_padding: 0

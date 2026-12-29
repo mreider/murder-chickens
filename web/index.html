@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murderchickens arena test</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#000;color:#cfd5ea;height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:13px system-ui,sans-serif}
+canvas{width:min(100vw,calc((100vh - 40px) * 4 / 3));aspect-ratio:4/3;image-rendering:pixelated;outline:none}
+p{margin:0;text-align:center;padding:0 8px}
+</style>
+</head>
+<body>
+<canvas id="c" width="960" height="720" tabindex="0" aria-label="Murderchickens game. Press 1 or 2 to start."></canvas>
+<p>Click the game first. WASD move, arrows fire, P pause, M mute, H show hit areas.</p>
+<script src="game.js"></script>
+<script>
+'use strict';
+const cv = document.getElementById('c'), cx = cv.getContext('2d');
+cx.imageSmoothingEnabled = false;
+const IMG = {};
+for (const n of ['rookie','twin','spread','grunt','brute','spitter','scout','rooster','cow','pig','sheep','hay','mud','fence','corn','tractor','icons','cyborg_cow','cyborg_pig','cyborg_sheep','patty','muddy_pig']) { IMG[n] = new Image(); IMG[n].src = n + '.png'; }
+/* frame size and the point in the frame that sits on the object's position */
+const ART = { rookie:[72,60,31,42], twin:[72,60,31,42], spread:[72,60,31,42], grunt:[64,60,32,40], brute:[64,60,32,36], spitter:[64,60,32,38], scout:[96,60,48,32], rooster:[104,88,48,52] };
+const ROW = { idle:0, walk:1, attack:2, hurt:3, die:4, spawn:5 };
+function sprite(name, anim, frame, x, y, flip) {
+  const [w,h,ax,ay] = ART[name];
+  cx.save(); cx.translate(Math.round(x), Math.round(y)); if (flip) cx.scale(-1,1);
+  cx.drawImage(IMG[name], frame*w, ROW[anim]*h, w, h, -ax, -ay, w, h);
+  cx.restore();
+}
+function text(s, x, y, size, color, align) {
+  cx.font = size + "px 'Press Start 2P', monospace"; cx.textAlign = align || 'center'; cx.textBaseline = 'top';
+  cx.fillStyle = '#000'; cx.fillText(s, x+2, y+2); cx.fillStyle = color || '#fff'; cx.fillText(s, x, y);
+}
+
+/* dark backing so messages stay readable over hay, aliens and the rest */
+function plate(lines, pad) {                 /* lines: [text, x, y, size, color] */
+  let l = 960, t = 720, rt = 0, bt = 0;
+  const fit = lines.map(([s, x, y, size, color]) => {
+    cx.font = size + "px 'Press Start 2P', monospace";
+    const w = cx.measureText(s).width;
+    x = Math.max(w/2 + pad + 14, Math.min(946 - pad - w/2, x));     /* never off the edge */
+    l = Math.min(l, x - w/2); rt = Math.max(rt, x + w/2); t = Math.min(t, y); bt = Math.max(bt, y + size);
+    return [s, x, y, size, color];
+  });
+  cx.fillStyle = 'rgba(5,3,16,.84)'; cx.fillRect(l-pad, t-pad, rt-l+pad*2, bt-t+pad*2);
+  cx.strokeStyle = '#655aa0'; cx.lineWidth = 2; cx.strokeRect(l-pad, t-pad, rt-l+pad*2, bt-t+pad*2);
+  fit.forEach(a => text(...a));
+}
+
+/* background drawn once */
+const bg = document.createElement('canvas'); bg.width = 960; bg.height = 720;
+(function () {
+  const b = bg.getContext('2d'), F = MC.F, S = MC.SKY; let s = 9;
+  const r = () => (s = (s*16807) % 2147483647) / 2147483647;
+  b.fillStyle = '#000'; b.fillRect(0,0,960,720);
+  ['#07051a','#0f0a28','#171040','#24164e'].forEach((c,i) => { b.fillStyle = c; b.fillRect(F.x0, F.y0 + i*23, F.x1-F.x0, 23); });
+  for (let i=0;i<120;i++) { b.fillStyle = ['#8c86c8','#fff','#5d5a99'][i%3]; b.fillRect(F.x0+Math.floor(r()*(F.x1-F.x0-2)), F.y0+Math.floor(r()*80), 1, 1); }
+  b.fillStyle = '#10261c'; b.fillRect(F.x0, S, F.x1-F.x0, F.y1-S);
+  b.fillStyle = '#2a5a3a'; b.fillRect(F.x0, S, F.x1-F.x0, 2);
+  for (let i=0;i<1600;i++) { b.fillStyle = ['#163425','#1a3d2a','#0c1e16'][i%3]; b.fillRect(F.x0+2+Math.floor(r()*(F.x1-F.x0-4)), S+4+Math.floor(r()*(F.y1-S-8)), 1, 3); }
+  b.strokeStyle = '#655aa0'; b.lineWidth = 4; b.strokeRect(F.x0-2,F.y0-2,F.x1-F.x0+4,F.y1-F.y0+4);
+})();
+/* draw a prop centered on x, y */
+function prop(name, x, y, frames, frame, flip, dy) {
+  const im = IMG[name]; if (!im.width) return;
+  const w = im.width / (frames || 1), hh = im.height;
+  cx.save(); cx.translate(Math.round(x), Math.round(y + (dy || 0))); if (flip) cx.scale(-1,1);
+  cx.drawImage(im, (frame || 0)*w, 0, w, hh, -w/2, -hh/2, w, hh); cx.restore();
+}
+
+let audio = null, muted = false;
+function beep(freq, to, dur, type, vol) {
+  if (muted || !audio) return;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.type = type || 'square'; o.frequency.setValueAtTime(freq,t); o.frequency.exponentialRampToValueAtTime(to,t+dur);
+  g.gain.setValueAtTime(vol || 0.04,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t+dur);
+}
+const SFX = { fire:()=>beep(880,220,0.07,'square',0.02), boom:()=>beep(220,40,0.18,'sawtooth'), die:()=>beep(600,50,0.7,'sawtooth',0.07),
+  moo:()=>beep(180,120,0.35,'triangle',0.1), clear:()=>beep(440,1320,0.5), life:()=>beep(660,1760,0.4), spit:()=>beep(300,600,0.1,'triangle'), level:()=>beep(220,440,0.3),
+  saucer:()=>beep(900,500,0.4,'sine',0.05), beam:()=>beep(400,900,0.6,'sine',0.05), taken:()=>beep(500,80,0.6,'square'),
+  mount:()=>beep(300,900,0.25,'square',0.07), spook:()=>beep(200,120,0.2,'sawtooth',0.07), power:()=>beep(400,1600,0.6,'square',0.08),
+  nooo:()=>{ beep(700,60,1.4,'sawtooth',0.14); beep(523,50,1.6,'square',0.08); }, splat:()=>beep(220,60,0.18,'sine',0.12),
+  dizzy:()=>beep(700,250,0.5,'sine',0.08), squash:()=>beep(150,40,0.25,'square',0.08),
+  angry:()=>beep(200,600,0.6,'sawtooth',0.06), horn:()=>beep(330,330,0.5,'square',0.06), tractor:()=>beep(70,60,1.2,'sawtooth',0.08) };
+
+let scores = [];
+try { scores = JSON.parse(localStorage.getItem('mc-scores') || '[]'); } catch (e) {}
+if (!Array.isArray(scores) || !scores.length) scores = [30000,25000,20000,15000,12000,10000,8000,6000,4000,2000].map((s,i)=>({ s, n:['HEN','EGG','MOO','BOK','ZAP','COW','UFO','YEW','CLK','AAA'][i] }));
+
+let mode = 'title', game = null, paused = false, boxes = false, entry = null, queue = [];
+const down = new Set();
+function start(n) { game = MC.newGame(n); mode = 'game'; paused = false; }
+function finish() {
+  queue = game.players.map((p,i)=>({ player:i+1, s:p.score })).filter(q => q.s > scores[scores.length-1].s);
+  nextEntry();
+}
+function nextEntry() { const q = queue.shift(); if (q) { entry = { player:q.player, s:q.s, n:'' }; mode = 'entry'; } else mode = 'scores'; }
+
+addEventListener('keydown', e => {
+  if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
+  if (!audio) { try { audio = new AudioContext(); } catch (err) {} }
+  down.add(e.code);
+  if (e.repeat) return;
+  if (mode === 'entry') {
+    if (/^[a-zA-Z0-9]$/.test(e.key) && entry.n.length < 3) entry.n += e.key.toUpperCase();
+    else if (e.key === 'Backspace') entry.n = entry.n.slice(0,-1);
+    else if (e.key === 'Enter' && entry.n) {
+      scores.push({ s:entry.s, n:entry.n }); scores.sort((a,b)=>b.s-a.s); scores.length = 10;
+      try { localStorage.setItem('mc-scores', JSON.stringify(scores)); } catch (err) {}
+      nextEntry();
+    }
+    return;
+  }
+  if (e.code === 'KeyM') muted = !muted;
+  if (e.code === 'KeyH') boxes = !boxes;
+  if (mode === 'game') {
+    if (game.state === 'over') { if (e.code === 'Enter') finish(); return; }   /* no pausing a finished game */
+    if (e.code === 'KeyP' || e.code === 'Escape') paused = !paused;
+    return;
+  }
+  if (e.key === '1') start(1);
+  if (e.key === '2') start(2);
+});
+addEventListener('keyup', e => down.delete(e.code));
+addEventListener('blur', () => { down.clear(); if (mode === 'game' && game.state !== 'over') paused = true; });
+cv.addEventListener('pointerdown', () => cv.focus());
+
+function input() {
+  const k = c => down.has(c) ? 1 : 0;
+  const i = { mx: k('KeyD')-k('KeyA'), my: k('KeyS')-k('KeyW'), fx: k('ArrowRight')-k('ArrowLeft'), fy: k('ArrowDown')-k('ArrowUp') };
+  const pad = (navigator.getGamepads ? Array.from(navigator.getGamepads()) : []).find(Boolean);
+  if (pad) {
+    const d = v => Math.abs(v) > 0.3 ? v : 0, q = v => Math.abs(v) > 0.4 ? Math.sign(v) : 0;
+    i.mx = i.mx || d(pad.axes[0]); i.my = i.my || d(pad.axes[1]);
+    i.fx = i.fx || q(pad.axes[2] || 0); i.fy = i.fy || q(pad.axes[3] || 0);
+  }
+  return i;
+}
+
+function hud() {
+  const P = game ? game.players : [], blink = Math.floor(performance.now()/300) % 2;
+  const up = (i) => !(mode === 'game' && game.cur === i && blink);
+  if (up(0)) text('1UP', 20, 10, 15, '#ff5a4f', 'left');
+  text(String(P[0] ? P[0].score : 0), 20, 32, 18, '#fff', 'left');
+  text('HIGH SCORE', 480, 10, 15, '#ff5a4f');
+  text(String(Math.max(scores[0].s, ...P.map(p=>p.score))), 480, 32, 18);
+  if (up(1)) text('2UP', 940, 10, 15, '#ff5a4f', 'right');
+  text(String(P[1] ? P[1].score : 0), 940, 32, 18, '#fff', 'right');
+}
+
+function bucketHat(x, y) {
+  cx.fillStyle = '#141225'; cx.fillRect(x-8, y-9, 16, 11);
+  cx.fillStyle = '#9fa9c4'; cx.fillRect(x-6, y-7, 12, 8); cx.fillRect(x-9, y, 18, 2);
+  cx.fillStyle = '#e2e8f6'; cx.fillRect(x-4, y-6, 3, 6);
+}
+
+/* Bottom bar, Galaga style: spare hens on the left, level badges on the right.
+   Badges: barn L = 50, silo X = 10, barn V = 5, egg = 1. */
+const BADGE = { 50: [4, 32], 10: [3, 22], 5: [2, 32], 1: [1, 18] };   /* [frame in icons.png, width] */
+let shownFor = '', shown = 0;
+function icon(frame, x) { if (IMG.icons.width) cx.drawImage(IMG.icons, frame*32, 0, 32, 34, Math.round(x), 684, 32, 34); }
+function bottomBar(g, P) {
+  for (let i = 0; i < Math.min(8, P.lives - 1); i++) icon(0, 14 + i*34);
+  const list = [];
+  let n = P.level;
+  for (const v of [50, 10, 5, 1]) while (n >= v) { list.push(BADGE[v]); n -= v; }
+  /* at the start of a level they pop in one at a time, each with a blip */
+  const count = g.state === 'ready' ? Math.min(list.length, 1 + Math.floor((MC.T.readyTime - g.timer) / 0.14)) : list.length;
+  const key = g.cur + ':' + P.level;
+  if (key !== shownFor) { shownFor = key; shown = 0; }
+  if (g.state === 'ready' && count > shown) { shown = count; beep(660 + count*40, 990 + count*40, 0.07, 'square', 0.04); }
+  const hot = P.superT > 0, fill = hot ? P.superT / MC.T.superTime : P.power;
+  text(hot ? 'SUPER!' : 'POWER', 392, 693, 12, hot && Math.floor(g.t*8)%2 ? '#fff' : '#7df9ff', 'right');
+  cx.strokeStyle = '#655aa0'; cx.lineWidth = 2; cx.strokeRect(402, 692, 176, 14);
+  cx.fillStyle = hot ? '#ffd23f' : '#7df9ff';
+  if (hot) cx.fillRect(405, 695, 170 * fill, 8);
+  else for (let i = 0; i < 3; i++) if (fill > i * 0.34 + 0.01) cx.fillRect(405 + i*57, 695, 55, 8);   /* three rescues fill it */
+  let x = 946 - list.reduce((t, b) => t + b[1] + 2, 0);
+  list.slice(0, count).forEach(([frame, w]) => { icon(frame, x + w/2 - 16); x += w + 2; });
+}
+
+function drawGame() {
+  const g = game, P = g.players[g.cur], h = g.hen, L = g.L, t = g.t;
+  const f4 = (rate) => Math.floor(t*rate) % 4, f2 = (rate) => Math.floor(t*rate) % 2;
+  for (const o of L.obs) if (o.type === 'mud') prop('mud', o.x, o.y);
+  for (const u of L.saucers) {
+    const c = u.target;
+    if (c && c.state === 'lifted') {
+      const end = c.ground + 24;
+      cx.fillStyle = 'rgba(125,249,255,' + (0.14 + 0.07*f2(10)) + ')';
+      cx.beginPath(); cx.moveTo(u.x-12, u.y+10); cx.lineTo(u.x+12, u.y+10);
+      cx.lineTo(u.x+MC.beamHalf(u,c,end), end); cx.lineTo(u.x-MC.beamHalf(u,c,end), end); cx.fill();
+      cx.fillStyle = 'rgba(228,255,255,.35)';
+      for (let y = end - ((t*90) % 30); y > u.y+14; y -= 30) cx.fillRect(u.x - MC.beamHalf(u,c,y)+3, y, MC.beamHalf(u,c,y)*2-6, 2);
+    }
+  }
+  for (const p of L.patties) {
+    if (IMG.patty.width) cx.drawImage(IMG.patty, Math.round(p.x-11), Math.round(p.y-12));
+    cx.fillStyle = 'rgba(190,220,120,.7)'; for (const i of [-6, 5]) for (let k=0;k<3;k++) cx.fillRect(p.x + i + Math.sin(t*5+k*2+i)*2, p.y - 14 - k*4, 2, 3);
+  }
+  /* everything on the ground is drawn back to front */
+  const layer = [];
+  const add = (y, fn) => layer.push([y, fn]);
+  for (const o of L.bales) add(o.y + 4, () => { const im = IMG.hay; if (im.width) cx.drawImage(im, o.hp > 5 ? 0 : 34, 0, 34, 30, Math.round(o.x-17), Math.round(o.y-18), 34, 30); });
+  for (const o of L.obs) if (o.type === 'fence') add(o.y, () => prop('fence', o.x, o.y, 1, 0, false, -5));
+  for (const c of L.animals) add(c.state === 'lifted' || c.state === 'falling' || c.state === 'dropping' ? 900 : c.y, () => {
+    const flip = Math.cos(c.a) < 0, cyborg = c.state === 'cyborg' || c.state === 'dropping', ridden = c.state === 'ridden';
+    const [fw, fh, ax, ay, n] = c.type === 'cow' ? [56,44,28,28,4] : [48,36,24,24,2];
+    const im = IMG[(cyborg ? 'cyborg_' : c.muddy > 0 && c.type === 'pig' ? 'muddy_' : '') + c.type];
+    if (ridden || cyborg) { cx.fillStyle = 'rgba(255,59,60,.28)'; cx.beginPath(); cx.ellipse(c.x, c.y+10, 30, 11, 0, 0, 7); cx.fill(); }
+    const rate = c.state === 'lifted' ? 12 : ridden ? 14 : 5;
+    if (im.width) { cx.save(); cx.translate(Math.round(c.x), Math.round(c.y)); if (flip) cx.scale(-1,1); cx.drawImage(im, (Math.floor(t*rate)%n)*fw, 0, fw, fh, -ax, -ay, fw, fh); cx.restore(); }
+    if (ridden && IMG.grunt.width) {             /* the alien on her back: head and body, legs tucked away */
+      const bob = f2(14) * 2;
+      cx.save(); cx.translate(Math.round(c.x + (flip ? 4 : -4)), Math.round(c.y - 14 - bob)); if (flip) cx.scale(-1,1);
+      cx.drawImage(IMG.grunt, f4(10)*64, ROW.walk*60, 64, 46, -32, -40, 64, 46); cx.restore();
+    }
+  });
+  for (const e of L.enemies) add(e.y, () => {
+    const flip = h.x < e.x;
+    if (e.spawn > 0) {
+      cx.strokeStyle = f2(10) ? '#7df9ff' : '#2a6a80'; cx.lineWidth = 1;
+      cx.beginPath(); cx.arc(e.x, e.y, e.r + 16*Math.min(1,e.spawn), 0, 7); cx.stroke();
+      sprite(e.kind, 'spawn', Math.max(0, Math.min(5, Math.floor((1-e.spawn)*6))), e.x, e.y, flip);
+      return;
+    }
+    if (L.angry) { cx.fillStyle = 'rgba(255,59,60,.3)'; cx.beginPath(); cx.arc(e.x, e.y, e.r+6, 0, 7); cx.fill(); }
+    if (e.hurt > 0 || (e.charge > 0.7 && f2(12))) sprite(e.kind, 'hurt', 0, e.x, e.y, flip);
+    else sprite(e.kind, 'walk', f4(L.angry ? 16 : 10), e.x, e.y, flip);
+    if (e.kind === 'rooster') { cx.fillStyle = '#400'; cx.fillRect(330, 669, 300, 5); cx.fillStyle = '#ff3b6b'; cx.fillRect(330, 669, 300*e.hp/e.max, 5); }
+  });
+  if (g.state !== 'dying') add(h.y, () => {
+    const dizzy = h.dizzy > 0, shove = h.pushing;
+    cx.strokeStyle = dizzy ? '#7df9ff' : '#ffd23f'; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(h.x, h.y+13, 15, 5, 0, 0, 7); cx.stroke();
+    if (h.inv > 0 && g.state === 'play' && Math.floor(t*10)%2) cx.globalAlpha = 0.4;   /* safe for a moment */
+    const flip = dizzy ? f2(9) === 1 : h.face < 0;                                      /* spinning in the beam */
+    sprite(gunName(P.level), h.shoot > 0 ? 'attack' : h.moving ? 'walk' : 'idle', f4(h.shoot > 0 ? 16 : shove ? 5 : 14),
+      h.x + (shove ? (flip ? -2 : 2) : 0), h.y + (shove ? 2 : 0), flip);
+    cx.globalAlpha = 1;
+    if (P.superT > 0) { cx.strokeStyle = f2(12) ? '#ffd23f' : '#fff'; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(h.x, h.y-4, 24, 26, 0, 0, 7); cx.stroke(); }
+    if (h.bucket > 0 && (h.bucket > 2 || f2(8))) bucketHat(Math.round(h.x + (flip ? -5 : 5)), Math.round(h.y - 22));
+    if (dizzy) plate([['DIZZY', h.x, h.y+24, 8, '#7df9ff']], 3);
+    if (dizzy) for (let i=0;i<3;i++) { const a = t*9 + i*2.1; cx.fillStyle = i%2 ? '#ffd23f' : '#fff'; cx.fillRect(h.x+Math.cos(a)*17-2, h.y-24+Math.sin(a)*5-2, 4, 4); }
+    if (shove) {                                                                        /* effort: sweat and dust */
+      const k = (t*4) % 1; cx.fillStyle = '#7df9ff'; cx.fillRect(h.x - h.face*4, h.y - 28 - k*6, 3, 5); cx.fillRect(h.x + h.face*4, h.y - 22 - k*8, 2, 4);
+      cx.fillStyle = 'rgba(218,198,130,' + (0.8 - k*0.8) + ')'; cx.fillRect(h.x - h.face*(16+k*10), h.y+10-k*4, 4, 4); cx.fillRect(h.x - h.face*(22+k*8), h.y+14-k*6, 3, 3);
+    }
+  });
+  layer.sort((a,b) => a[0]-b[0]).forEach(l => l[1]());
+  for (const u of L.saucers) {
+    if (u.cargo) {                       /* loaded: red glow and a glass pod with her in it */
+      cx.fillStyle = 'rgba(255,59,90,' + (0.22 + 0.14*f2(6)) + ')'; cx.beginPath(); cx.ellipse(u.x, u.y+4, 48, 26, 0, 0, 7); cx.fill();
+      cx.fillStyle = 'rgba(125,249,255,.28)'; cx.strokeStyle = '#ff5a7a'; cx.lineWidth = 2;
+      cx.beginPath(); cx.ellipse(u.x, u.y+27, 22, 16, 0, 0, 7); cx.fill(); cx.stroke();
+      const [fw, fh] = u.cargo === 'cow' ? [56,44] : [48,36], im = IMG[u.cargo];
+      if (im.width) cx.drawImage(im, 0, 0, fw, fh, Math.round(u.x - fw*0.35), Math.round(u.y + 27 - fh*0.4), fw*0.7, fh*0.7);
+    }
+    sprite('scout', u.hurt > 0 ? 'hurt' : 'idle', u.hurt > 0 ? 0 : f4(10), u.x, u.y, false);
+    if (u.cargo && f2(8)) { cx.fillStyle = '#ff2b3f'; cx.fillRect(u.x-30, u.y-2, 5, 5); cx.fillRect(u.x+25, u.y-2, 5, 5); }
+  }
+  for (const b of g.bolts) { cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); cx.fillStyle = '#ff3b6b'; cx.fillRect(-10,-2,13,4); cx.fillStyle = '#fff'; cx.fillRect(-5,-1,9,2); cx.restore(); }
+  for (const s of g.shots) { cx.fillStyle = '#5cff8f'; cx.beginPath(); cx.arc(s.x,s.y,s.r+1,0,7); cx.fill(); cx.fillStyle = '#fff'; cx.fillRect(s.x-1,s.y-1,3,3); }
+  if (L.bucket && (L.bucket.t > 2.5 || f2(8))) { bucketHat(Math.round(L.bucket.x), Math.round(L.bucket.y)); plate([['HAT', L.bucket.x, L.bucket.y+12, 8, '#e2e8f6']], 3); }
+  /* corn is drawn over everything so you can duck into it */
+  for (const o of L.obs) if (o.type === 'corn') { cx.globalAlpha = h.hidden && Math.abs(h.x-o.x) < 40 && Math.abs(h.y-o.y) < 31 ? 0.6 : 0.95; prop('corn', o.x, o.y); cx.globalAlpha = 1; }
+  const tr = L.tractor;
+  if (tr && tr.warn > 0 && f2(8)) {
+    cx.fillStyle = 'rgba(255,210,63,.22)'; cx.fillRect(MC.F.x0, tr.y-18, MC.F.x1-MC.F.x0, 36);
+    plate([[tr.dir > 0 ? '! >>>' : '<<< !', tr.dir > 0 ? 80 : 880, tr.y-8, 16, '#ffd23f']], 6);
+  }
+  if (tr && tr.on) prop('tractor', tr.x, tr.y, 2, f2(10), tr.dir < 0, -14);
+  for (const f of g.fx) {
+    if (f.type === 'text') plate([[f.text, f.x, f.y - 16 - f.t*30, f.text.length > 12 ? 16 : 12, '#ffd23f']], 6);
+    else if (f.type === 'henDie') { if (f.t < 0.57) sprite(gunName(P.level), 'die', Math.min(7, Math.floor(f.t*14)), f.x, f.y, f.face < 0); }
+    else if (f.t < 0.5) sprite(f.type, 'die', Math.min(7, Math.floor(f.t*16)), f.x, f.y, false);
+  }
+  if (boxes) {
+    cx.strokeStyle = '#0f0'; cx.lineWidth = 1;
+    const circle = (x,y,r) => { cx.beginPath(); cx.arc(x,y,r,0,7); cx.stroke(); };
+    circle(h.x, h.y, MC.T.henHit); g.shots.forEach(s => circle(s.x, s.y, s.r));
+    L.enemies.forEach(e => { const b = MC.KIND[e.kind].box; cx.strokeRect(e.x+b[0], e.y+b[1], b[2]-b[0], b[3]-b[1]); });
+    L.bales.concat(L.obs).forEach(o => cx.strokeRect(o.x-o.w/2, o.y-o.h/2, o.w, o.h));
+  }
+  bottomBar(g, P);
+  if (g.nooo > 0) {                       /* the whole screen mourns */
+    cx.fillStyle = 'rgba(255,20,50,' + (0.18 + 0.35 * f2(8)) * Math.min(1, g.nooo) + ')'; cx.fillRect(MC.F.x0, MC.F.y0, MC.F.x1-MC.F.x0, MC.F.y1-MC.F.y0);
+    const sx = (f2(30) ? 8 : -8) * Math.min(1, g.nooo);
+    plate([['NOOOO!!', 480 + sx, 300, 72, '#fff'], ['POWER LOST', 480, 400, 24, '#ff5a4f']], 24);
+  }
+  if (g.state === 'ready') plate([
+    [(g.players.length > 1 ? 'PLAYER ' + (g.cur+1) + ' ' : '') + 'GET READY', 480, 270, 24, '#7df9ff'],
+    [MC.LEVELS[(P.level-1) % MC.LEVELS.length].tip, 480, 315, 15, '#fff']], 16);
+  if (g.state === 'clear') {
+    const lines = [['LEVEL CLEAR', 480, 270, 27, '#ffd23f']];
+    if (P.level === 2 || P.level === 4) lines.push([P.level === 2 ? 'UPGRADE: TWIN BLASTER' : 'UPGRADE: SPREAD SHOT', 480, 315, 16, '#5cff8f']);
+    plate(lines, 16);
+  }
+  if (g.state === 'over') {
+    paused = false;
+    plate([['GAME OVER', 480, 300, 42, '#ff5a4f'], ['PRESS ENTER', 480, 390, 18, '#fff']], 20);
+    if (g.timer <= 0) finish();
+  }
+  if (paused) { cx.fillStyle = 'rgba(0,0,0,.6)'; cx.fillRect(0,60,960,618); plate([['PAUSED', 480, 330, 33, '#fff'], ['PRESS P', 480, 390, 16, '#fff']], 20); }
+}
+function gunName(level) { return ['rookie','twin','spread'][MC.gunLevel(level)-1]; }
+
+function frame() {
+  cx.drawImage(bg, 0, 0);
+  if (mode === 'game') drawGame();
+  else if (mode === 'title') {
+    text('MURDER', 480, 140, 60, '#ffd23f'); text('CHICKENS', 480, 215, 60, '#ffd23f');
+    const f = Math.floor(performance.now()/130) % 4;
+    sprite('rookie','walk',f,370,360,false); sprite('grunt','walk',f,590,360,true);
+    text('PRESS 1 FOR ONE PLAYER', 480, 450, 18); text('PRESS 2 FOR TWO PLAYERS', 480, 495, 18);
+    text('CLEAR THE ALIENS. SAVE ANIMALS FOR BONUS', 480, 575, 14, '#5cff8f'); text('SHOVE HAY TO BLOCK, TRAP AND SQUASH', 480, 605, 14, '#7df9ff');
+  } else if (mode === 'entry') {
+    text('PLAYER ' + entry.player + ' HIGH SCORE', 480, 180, 24, '#ffd23f'); text(String(entry.s), 480, 245, 33);
+    text((entry.n + '___').slice(0,3), 480, 345, 54, '#5cff8f'); text('TYPE INITIALS, THEN ENTER', 480, 465, 16);
+  } else {
+    text('TOP TEN CLUCKERS', 480, 90, 27, '#ffd23f');
+    scores.forEach((q,i) => { const y = 158 + i*42; text(String(i+1), 320, y, 18, '#fff', 'right'); text(String(q.s), 570, y, 18, '#fff', 'right'); text(q.n, 630, y, 18, '#fff', 'left'); });
+    text('PRESS 1 OR 2 TO PLAY', 480, 630, 16, '#7df9ff');
+  }
+  hud();
+}
+
+let last = performance.now(), acc = 0, shoveAt = 0;
+function loop(now) {
+  acc += Math.min(0.1, (now - last)/1000); last = now;
+  while (acc >= 1/60) {
+    if (mode === 'game' && !paused) { MC.update(game, input(), 1/60); for (const ev of game.events) if (SFX[ev]) SFX[ev](); game.events.length = 0;
+      if (game.hen.pushing && now - shoveAt > 230) { shoveAt = now; beep(95, 70, 0.12, 'sawtooth', 0.05); } }
+    acc -= 1/60;
+  }
+  frame();
+  requestAnimationFrame(loop);
+}
+window.__mc = { start, get game() { return game; } };
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
