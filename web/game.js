@@ -284,7 +284,7 @@ function charge(g, n) {
   var P = g.players[g.cur];
   if (P.superT > 0) return;
   P.power = clamp(P.power + n, 0, 1);
-  if (P.power >= 0.999) { P.power = 0; P.superT = T.superTime; say(g, 'SUPER GUN!', g.hen.x, g.hen.y - 30); g.events.push('power'); }
+  if (P.power >= 0.999) { P.power = 0; P.superT = T.superTime; g.events.push('power'); }
 }
 
 function fire(g, dx, dy) {
@@ -485,7 +485,7 @@ function updateSaucers(g, dt) {
         var c = addAnimal(g, { x: u.x, y: SKY + 60 + g.rand() * 200 });
         c.type = u.cargo; c.penned = false; c.ground = c.y; c.y = u.y + 30; c.state = 'dropping'; c.hp = 6;
         u.cargo = null; u.leaving = true;
-        say(g, 'SHE IS BACK!', c.x, c.ground - 40); g.events.push('beam');
+        g.events.push('beam');
       }
       return;
     }
@@ -513,7 +513,7 @@ function updateSaucers(g, dt) {
       a.x = u.x; a.y -= T.liftSpeed * dt;
       if (a.y <= SKY - 8) {
         a.gone = true; u.cargo = a.type; u.leaving = true; u.target = null; L.saucerT.push(9);
-        say(g, 'TAKEN!', u.x, 170); g.events.push('taken'); charge(g, -T.lossDrain);
+        g.events.push('taken'); charge(g, -T.lossDrain);
       }
     }
   });

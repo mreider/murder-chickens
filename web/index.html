@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Murderchickens arena test</title>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -324,7 +327,7 @@ function frame() {
     text('PLAYER ' + entry.player + ' HIGH SCORE', 480, 180, 24, '#ffd23f'); text(String(entry.s), 480, 245, 33);
     text((entry.n + '___').slice(0,3), 480, 345, 54, '#5cff8f'); text('TYPE INITIALS, THEN ENTER', 480, 465, 16);
   } else {
-    text('TOP TEN CLUCKERS', 480, 90, 27, '#ffd23f');
+    text('TOP TEN', 480, 90, 27, '#ffd23f');
     scores.forEach((q,i) => { const y = 158 + i*42; text(String(i+1), 320, y, 18, '#fff', 'right'); text(String(q.s), 570, y, 18, '#fff', 'right'); text(q.n, 630, y, 18, '#fff', 'left'); });
     text('PRESS 1 OR 2 TO PLAY', 480, 630, 16, '#7df9ff');
   }

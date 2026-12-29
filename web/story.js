@@ -55,13 +55,13 @@ function farm(t, night) {
 
 /* ---------- the opening ---------- */
 var INTRO = [
-  { len: 5, title: 'A PEACEFUL MORNING', line: 'ONE QUIET EVENING...',
+  { len: 5, 
     draw: function (t) {
       farm(t, 0);
       for (var i = 0; i < 3; i++) art('cloud_white', ((i * 370 + t * 14) % 1100) - 60, 90 + (i % 2) * 70, 2);
       cow(480 + Math.sin(t * 0.6) * 20, 640, 2, t * 0.4); cow(790, 610, 2, t * 0.4, true);
     } },
-  { len: 5, title: 'THE CLOUDS COME', line: '',
+  { len: 5, 
     draw: function (t) {
       farm(t, ease(t / 3.5));
       art('cloud_dark', lerp(-300, 250, ease(t / 4)), 170, 4); art('cloud_dark', lerp(1300, 700, ease(t / 4)), 130, 5);
@@ -69,7 +69,7 @@ var INTRO = [
       if (t > 3.6 && t < 3.72) rect(0, 0, 960, 720, 'rgba(220,230,255,.8)');
       cow(480, 640, 2, 0); cow(790, 610, 2, 0, true);
     } },
-  { len: 6, title: 'NOT THE COWS!', line: 'THEY CAME FOR THE COWS.',
+  { len: 6, 
     draw: function (t) {
       farm(t, 1);
       var sx = lerp(1100, 500, ease(t / 1.8)), sy = 250 + Math.sin(t * 3) * 8;
@@ -82,7 +82,7 @@ var INTRO = [
       cow(lerp(790, sx + 30, ease((t - 2.2) / 1)), lerp(620, sy + 40, up2), 2 * (1 - up2 * 0.5), t * 2, true);
       saucer(sx, sy, 3, t);
     } },
-  { len: 6, title: 'RAID THE COOP', line: 'THE FARMER HAS A PLAN.',
+  { len: 6, 
     draw: function (t) {
       bands(['#0b0824', '#1a1040', '#241650', '#4a2a66'], 0, 520); starfield(70, 300);
       hillShape(540, 14, 0.008, 2.0, '#1f5f40'); hillShape(630, 8, 0.012, 0.4, '#17442e');
@@ -95,7 +95,7 @@ var INTRO = [
         hen('rookie', hx, 630 - Math.abs(Math.sin(t * 9 + i)) * 22, 1.6, t + i * 0.1, 0, back);
       }
     } },
-  { len: 6, title: 'THE SECRET LAB', line: 'UNDER THE BARN...',
+  { len: 6, 
     draw: function (t) {
       bands(['#0b0824', '#1a1040'], 0, 200); art('barn', 480, 200, 2.6);
       rect(0, 200, 960, 26, '#7a4a24'); for (var p = 0; p < 960; p += 64) rect(p, 200, 3, 26, '#3a2010');
@@ -118,7 +118,7 @@ var INTRO = [
         if (t > 4.6) for (var n = 0; n < 14; n++) { var a = n * 0.45 + t * 9, d = 14 + ((t * 120 + n * 23) % 46); rect(cxp + Math.cos(a) * d, y + Math.sin(a) * d * 0.7, 5, 5, n % 2 ? '#fff' : '#ffd23f'); }
       }
     } },
-  { len: 6, title: 'MURDERCHICKENS', big: true, line: '',
+  { len: 6, title: 'MURDERCHICKENS',
     draw: function (t) {
       var fired = t > 3.4, shake = fired && t < 4.2 ? (flick(t, 30) ? 5 : -5) : 0;
       bands(['#12041c', '#24082c', '#3a0d38', '#52123c'], 0, 720);
@@ -184,7 +184,7 @@ function stage(t) {
   rect(0, 500, 960, 4, '#655aa0'); for (var x = 0; x < 960; x += 40) rect((x - t * 0) , 512, 20, 4, '#24164e');
 }
 var GAGS = {
-  twin: { len: 8, title: 'UPGRADE TIME', draw: function (t) {
+  twin: { len: 8, draw: function (t) {
     stage(t);
     if (t < 3.4) {                                          /* she runs away */
       var x = lerp(1040, -200, t / 3.4);
@@ -196,7 +196,7 @@ var GAGS = {
       if (t > 5.4) { bolts(hx + 82, 420, hx + 355, 424, t - 5.4, '255,59,107'); bolts(hx + 82, 450, hx + 355, 448, t - 5.5, '255,59,107'); }
     }
   } },
-  spread: { len: 8, title: 'THIGH DAY', draw: function (t) {
+  spread: { len: 8, draw: function (t) {
     stage(t);
     if (t < 4.2) {
       var lift = Math.abs(Math.sin(t * 2.6));
@@ -214,7 +214,7 @@ var GAGS = {
       });
     }
   } },
-  rooster: { len: 8, title: 'THE ROOSTER', draw: function (t) {
+  rooster: { len: 8, draw: function (t) {
     stage(t);
     var down = t > 1.5;
     art('rooster', 330, 500, 3, { w: 104, h: 88, row: down && t < 3 ? 3 : 0, fr: down && t < 3 ? 0 : Math.floor(t * 6) % 4 });
@@ -277,8 +277,8 @@ function draw() {
   while (i < cur.scenes.length - 1 && t >= cur.scenes[i].len) { t -= cur.scenes[i].len; i++; }
   var s = cur.scenes[i];
   cx.save(); s.draw(t); cx.restore();
-  if (cur.kind === 'intro') { if (s.line) plate([[s.line, 480, 40, 21, '#fff']], 14); else if (s.big) plate([[s.title, 480, 40, 36, '#ffd23f']], 16); }
-  else plate([[s.title, 480, 60, 33, '#ffd23f']].concat(cur.caption ? [[cur.caption, 480, 115, 18, '#5cff8f']] : []), 16);
+  if (s.title) plate([[s.title, 480, 40, 36, '#ffd23f']], 16);                /* only the name card gets words */
+  else if (cur.caption) plate([[cur.caption, 480, 60, 30, '#5cff8f']], 16);    /* the new weapon's name */
   if (cur.t > 1) text(cur.kind === 'intro' ? 'PRESS ANY KEY TO SKIP' : 'ENTER TO SKIP', 944, 696, 10, '#8c86c8', 'right');
   var fade = Math.max(1 - t / 0.35, (t - (s.len - 0.35)) / 0.35);       /* fade between scenes */
   if (fade > 0) rect(0, 0, 960, 720, 'rgba(0,0,0,' + clamp(fade, 0, 1) + ')');
