@@ -3,7 +3,7 @@
 (function (root) {
 'use strict';
 
-['house', 'house_day', 'barn', 'coop', 'farmer', 'cloud_white', 'cloud_dark'].forEach(function (n) { IMG[n] = new Image(); IMG[n].src = n + '.png'; });
+['house', 'house_day', 'barn', 'coop', 'farmer', 'hero', 'cloud_white', 'cloud_dark'].forEach(function (n) { IMG[n] = new Image(); IMG[n].src = n + '.png'; });
 
 var cur = null;
 function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -55,13 +55,13 @@ function farm(t, night) {
 
 /* ---------- the opening ---------- */
 var INTRO = [
-  { len: 5, title: 'A PEACEFUL MORNING', line: 'ON A QUIET LITTLE FARM...',
+  { len: 5, title: 'A PEACEFUL MORNING', line: 'ONE QUIET EVENING...',
     draw: function (t) {
       farm(t, 0);
       for (var i = 0; i < 3; i++) art('cloud_white', ((i * 370 + t * 14) % 1100) - 60, 90 + (i % 2) * 70, 2);
       cow(480 + Math.sin(t * 0.6) * 20, 640, 2, t * 0.4); cow(790, 610, 2, t * 0.4, true);
     } },
-  { len: 5, title: 'THE CLOUDS COME', line: 'SOMETHING IS VERY WRONG.',
+  { len: 5, title: 'THE CLOUDS COME', line: '',
     draw: function (t) {
       farm(t, ease(t / 3.5));
       art('cloud_dark', lerp(-300, 250, ease(t / 4)), 170, 4); art('cloud_dark', lerp(1300, 700, ease(t / 4)), 130, 5);
@@ -69,7 +69,7 @@ var INTRO = [
       if (t > 3.6 && t < 3.72) rect(0, 0, 960, 720, 'rgba(220,230,255,.8)');
       cow(480, 640, 2, 0); cow(790, 610, 2, 0, true);
     } },
-  { len: 6, title: 'NOT THE COWS!', line: 'THEY WANT THE LIVESTOCK.',
+  { len: 6, title: 'NOT THE COWS!', line: 'THEY CAME FOR THE COWS.',
     draw: function (t) {
       farm(t, 1);
       var sx = lerp(1100, 500, ease(t / 1.8)), sy = 250 + Math.sin(t * 3) * 8;
@@ -81,7 +81,6 @@ var INTRO = [
       cow(sx - 10 + Math.sin(t * 8) * 6 * up, lerp(640, sy + 20, up), 2 * (1 - up * 0.5), t * 2);
       cow(lerp(790, sx + 30, ease((t - 2.2) / 1)), lerp(620, sy + 40, up2), 2 * (1 - up2 * 0.5), t * 2, true);
       saucer(sx, sy, 3, t);
-      if (t > 3 && t < 5.5) text('MOOOOO!', sx + 180, 420 - (t - 3) * 40, 24, '#fff');
     } },
   { len: 6, title: 'RAID THE COOP', line: 'THE FARMER HAS A PLAN.',
     draw: function (t) {
@@ -95,9 +94,8 @@ var INTRO = [
         var hx = t < 3 ? lerp(640, 560 + i * 45, (t - 2.4) / 0.6) : x + 100 + i * 80;
         hen('rookie', hx, 630 - Math.abs(Math.sin(t * 9 + i)) * 22, 1.6, t + i * 0.1, 0, back);
       }
-      if (t > 2.3 && t < 3.8) text('BAWK!', 660, 330, 27, '#ffd23f');
     } },
-  { len: 6, title: 'THE SECRET LAB', line: 'UNDER THE BARN FLOORBOARDS...',
+  { len: 6, title: 'THE SECRET LAB', line: 'UNDER THE BARN...',
     draw: function (t) {
       bands(['#0b0824', '#1a1040'], 0, 200); art('barn', 480, 200, 2.6);
       rect(0, 200, 960, 26, '#7a4a24'); for (var p = 0; p < 960; p += 64) rect(p, 200, 3, 26, '#3a2010');
@@ -118,23 +116,67 @@ var INTRO = [
         rect(cxp - 3, 226, 6, y - 246, '#8796bd'); rect(cxp - 16, y - 24, 32, 8, '#8796bd'); rect(cxp - 16, y - 18, 6, 14, '#8796bd'); rect(cxp + 10, y - 18, 6, 14, '#8796bd');
         rect(cxp - 10, y - 14, 20, 16, '#1f9a5a'); for (var k = 0; k < 3; k++) { rect(cxp - 14, y - 12 + k * 5, 4, 2, '#ffd23f'); rect(cxp + 10, y - 12 + k * 5, 4, 2, '#ffd23f'); }
         if (t > 4.6) for (var n = 0; n < 14; n++) { var a = n * 0.45 + t * 9, d = 14 + ((t * 120 + n * 23) % 46); rect(cxp + Math.cos(a) * d, y + Math.sin(a) * d * 0.7, 5, 5, n % 2 ? '#fff' : '#ffd23f'); }
-        if (t > 4.6 && t < 5.4) text('BZZZT!', 700, 250, 27, '#ffd23f');
       }
     } },
-  { len: 6, title: 'LOCKED AND CLUCKED', line: 'NOBODY TAKES HIS COWS.',
+  { len: 6, title: 'MURDERCHICKENS', big: true, line: '',
     draw: function (t) {
-      rect(0, 0, 960, 720, '#06171a');
-      for (var x = 0; x < 960; x += 64) rect(x, 0, 2, 720, '#10505a'); for (var y = 0; y < 720; y += 64) rect(0, y, 960, 2, '#10505a');
-      var shot = t > 3.4;
-      hen(t < 1.2 ? 'rookie' : 'spread', 360, 590, t < 1.2 ? 7 : 7, shot ? t : 0, shot ? 2 : 0);
-      if (t > 1.2 && t < 1.5) rect(0, 0, 960, 720, 'rgba(255,255,255,.75)');
-      if (t > 2 && (t < 3.4 ? flick(t, 7) : 1)) { disc(455, 300, 16, 'rgba(255,40,60,.55)'); disc(455, 300, 7, '#ff2b3f'); disc(453, 298, 2, '#fff'); }   /* red eye */
-      if (shot) {
-        [-60, 0, 60].forEach(function (dy) { var len = clamp((t - 3.4) * 1500, 0, 520); rect(520, 448 + dy * (len / 520) - 9, len, 18, '#ff3b6b'); rect(520, 448 + dy * (len / 520) - 3, len, 6, '#fff'); });
-        if (t < 4.4) text('ZAP!', 700, 190, 48, '#ffd23f');
+      var fired = t > 3.4, shake = fired && t < 4.2 ? (flick(t, 30) ? 5 : -5) : 0;
+      bands(['#12041c', '#24082c', '#3a0d38', '#52123c'], 0, 720);
+      cx.save(); cx.translate(350, 390);                                  /* slow sunburst behind her */
+      for (var r = 0; r < 14; r++) {
+        var a = r * Math.PI / 7 + t * 0.12;
+        cx.fillStyle = 'rgba(255,190,60,' + (fired ? 0.16 : 0.08) + ')';
+        cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(Math.cos(a) * 1100, Math.sin(a) * 1100); cx.lineTo(Math.cos(a + 0.2) * 1100, Math.sin(a + 0.2) * 1100); cx.fill();
+      }
+      cx.restore();
+      var S = 4, x = lerp(-700, 20, ease(t / 1.1)) + shake, y = 160;       /* she slides in, filling the screen */
+      if (IMG.hero && IMG.hero.width) cx.drawImage(IMG.hero, x, y, 170 * S, 140 * S);
+      var ex = x + 81 * S, ey = y + 46 * S, mx = x + 163 * S, my = y + 99 * S;   /* eye and muzzle, as drawn */
+      if (t > 1.6) {                                              /* the eye powers on */
+        var p = t < 2 ? (t - 1.6) / 0.4 : 1;
+        disc(ex, ey, 44 * p, 'rgba(255,40,60,.22)'); disc(ex, ey, 24 * p, 'rgba(255,60,70,.45)');
+        if (t < 2.5) { rect(ex - 130 * p, ey - 2, 260 * p, 4, '#ff8a9a'); rect(ex - 2, ey - 60 * p, 4, 120 * p, '#ff8a9a'); }
+      }
+      if (t > 2.3 && !fired) {                                    /* the cannon charges */
+        var c = (t - 2.3) / 1.1;
+        for (var n = 0; n < 16; n++) { var an = n * 0.393 + t * 4, d = 90 * (1 - ((t * 2 + n * 0.13) % 1)); rect(mx + Math.cos(an) * d, my + Math.sin(an) * d, 6, 6, n % 2 ? '#fff' : '#7df9ff'); }
+        disc(mx, my, 10 + 26 * c, 'rgba(125,249,255,.7)'); disc(mx, my, 4 + 14 * c, '#fff');
+      }
+      if (fired) {                                                /* one big beam, straight out of the barrel */
+        var h = 30 + Math.sin(t * 40) * 5, len = Math.min(980, (t - 3.4) * 3600);
+        [[2.0, 'rgba(34,188,208,.3)'], [1.35, 'rgba(125,249,255,.65)'], [0.8, '#c8fdff'], [0.4, '#ffffff']].forEach(function (l) {
+          rect(mx, my - h * l[0], len, h * 2 * l[0], l[1]); disc(mx, my, h * l[0] * 1.5, l[1]);
+        });
+        if (t < 3.52) rect(0, 0, 960, 720, 'rgba(255,255,255,.7)');
       }
     } }
 ];
+
+/* ---------- cutscene lasers: short glowing bolts that leave the muzzle and burst on what they hit ---------- */
+var TAU = 6.2832;
+function glow(x, y, r, rgb, a) {
+  var g = cx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, 'rgba(255,255,255,' + a + ')'); g.addColorStop(0.35, 'rgba(' + rgb + ',' + a * 0.8 + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
+  cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, TAU); cx.fill();
+}
+function capsule(x0, y0, x1, y1, w, color) { cx.strokeStyle = color; cx.lineWidth = w; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(x1, y1); cx.stroke(); }
+/* a stream from muzzle (x0,y0) to (x1,y1), firing since `since` seconds ago */
+function bolts(x0, y0, x1, y1, since, rgb) {
+  if (since < 0) return;
+  var dx = x1 - x0, dy = y1 - y0, D = Math.hypot(dx, dy), ux = dx / D, uy = dy / D, speed = 1300, every = 0.2, len = 74;
+  cx.save(); cx.globalCompositeOperation = 'lighter';
+  for (var k = 0; k * every <= since; k++) {
+    var head = (since - k * every) * speed;
+    if (head - len > D) continue;
+    var a = Math.max(0, head - len), b = Math.min(D, head);
+    var ax = x0 + ux * a, ay = y0 + uy * a, bx = x0 + ux * b, by = y0 + uy * b;
+    capsule(ax, ay, bx, by, 18, 'rgba(' + rgb + ',.22)'); capsule(ax, ay, bx, by, 10, 'rgba(' + rgb + ',.8)'); capsule(ax + ux * (b - a) * 0.3, ay + uy * (b - a) * 0.3, bx, by, 4, '#fff');
+    if (head > D) glow(x1 + ((k * 17) % 13) - 6, y1 + ((k * 29) % 15) - 7, 34 * (1 - (head - D) / len) + 6, rgb, 0.9);
+  }
+  var f = 1 - (since % every) / every;                       /* muzzle flash on each shot */
+  if (f > 0.55) glow(x0, y0, 12 + 20 * f, rgb, f);
+  cx.restore();
+}
 
 /* ---------- between levels ---------- */
 function stage(t) {
@@ -147,13 +189,12 @@ var GAGS = {
     if (t < 3.4) {                                          /* she runs away */
       var x = lerp(1040, -200, t / 3.4);
       hen('rookie', x, 500, 2, t, 1, true); grunt(x + 190, 500, 2.2, t, true);
-      if (t > 1 && t < 2.6) text('!!', x, 320, 36, '#ffd23f');
     } else if (t > 4) {                                     /* and comes back bigger */
       var k = (t - 4) / 3.6, hx = lerp(-520, 860, k);
       grunt(hx + 380, 500 - Math.abs(Math.sin(t * 10)) * 14, 2.2, t * 1.6);
       hen('twin', hx, 500, 4, t, k > 0.35 ? 2 : 1);
-      if (t > 5.4) { rect(hx + 90, 372, 160 * flick(t, 12), 8, '#ff3b6b'); rect(hx + 90, 400, 160 * flick(t, 12), 8, '#ff3b6b'); }
-    } else text('MEANWHILE...', 480, 300, 24, '#7df9ff');
+      if (t > 5.4) { bolts(hx + 82, 420, hx + 355, 424, t - 5.4, '255,59,107'); bolts(hx + 82, 450, hx + 355, 448, t - 5.5, '255,59,107'); }
+    }
   } },
   spread: { len: 8, title: 'THIGH DAY', draw: function (t) {
     stage(t);
@@ -162,15 +203,14 @@ var GAGS = {
       hen('rookie', 480, 500, 4, 0, 0);
       var by = 270 - lift * 80; art('hay', 420, by + 90, 4, { w: 34, h: 30 }); art('hay', 540, by + 90, 4, { w: 34, h: 30 }); rect(400, by + 26, 200, 10, '#8796bd');
       for (var i = 0; i < 3; i++) rect(370 - i * 16 - (t * 60) % 20, 330 + i * 30, 6, 10, '#7df9ff');
-      text(String(1 + Math.floor(t * 0.83)) + ' MORE!', 760, 300, 24, '#fff');
     } else {
       var shot = t > 5.6;
       hen('spread', 220, 500, 4, t, shot ? 2 : 0);
-      [-1, 0, 1].forEach(function (r) {
-        var gx = 760 + Math.abs(r) * 40, gy = 500 + r * 90 - (r === 1 ? 0 : 0);
-        if (!shot || t < 6.2) grunt(gx, gy, 2, t, true);
-        else art('grunt', gx, gy, 2, { w: 64, h: 60, row: 4, fr: clamp(Math.floor((t - 6.2) * 10), 0, 7) });
-        if (shot) { var len = clamp((t - 5.6) * 900, 0, gx - 320); for (var s = 0; s < len; s += 8) rect(320 + s, 410 + r * 90 * (s / 480), 12, 8, '#ff3b6b'); }
+      [[296, 388, 720, 290], [310, 432, 790, 436], [296, 472, 690, 486]].forEach(function (l, i) {   /* muzzle x, y, target x, y */
+        var gx = l[2], gy = l[3] + (i === 0 ? 55 : i === 1 ? 50 : 14) - (i === 0 ? Math.abs(Math.sin(t * 5)) * 6 : 0), dead = 6.2 + i * 0.12;
+        if (t < dead) grunt(gx, gy, 2, t, true);
+        else art('grunt', gx, gy, 2, { w: 64, h: 60, row: 4, fr: clamp(Math.floor((t - dead) * 10), 0, 7) });
+        if (t < 7.1) bolts(l[0], l[1], l[2], l[3], t - 5.6, '255,59,107');
       });
     }
   } },
@@ -182,7 +222,6 @@ var GAGS = {
       var k = (t - 1.5) / 2.5, x = 380 + k * 240, y = 270 - Math.sin(k * 3.14) * 170 + k * 210;
       rect(x - 3, y - 3, 58, 44, '#e8fff0'); rect(x, y, 52, 38, '#1f9a5a'); rect(x + 16, y + 11, 20, 16, '#ff2b3f');
       for (var p = 0; p < 4; p++) { rect(x - 11, y + 4 + p * 9, 8, 4, '#ffd23f'); rect(x + 55, y + 4 + p * 9, 8, 4, '#ffd23f'); }
-      text('POP!', 500, 180, 27, '#ffd23f');
     }
     if (t > 3.2) { hen('spread', 660, 500, 3, 0, 0, true); }
     if (t > 4) { disc(470, 260, 12, '#ff5a7a'); disc(492, 260, 12, '#ff5a7a'); cx.fillStyle = '#ff5a7a'; cx.beginPath(); cx.moveTo(459, 265); cx.lineTo(503, 265); cx.lineTo(481, 292); cx.fill(); }
@@ -190,7 +229,6 @@ var GAGS = {
       var sy = lerp(-100, 370, ease((t - 5.2) / 2));
       cx.fillStyle = 'rgba(255,40,70,' + (0.1 + 0.12 * flick(t, 6)) + ')'; cx.fillRect(0, 0, 960, 500);
       saucer(700, sy, 5, t);
-      if (t > 6.4) text('UH OH.', 480, 590, 36, '#fff');
     }
   } }
 };
@@ -239,7 +277,7 @@ function draw() {
   while (i < cur.scenes.length - 1 && t >= cur.scenes[i].len) { t -= cur.scenes[i].len; i++; }
   var s = cur.scenes[i];
   cx.save(); s.draw(t); cx.restore();
-  if (cur.kind === 'intro') plate([[s.title, 480, 30, 24, '#ffd23f'], [s.line, 480, 70, 15, '#fff']], 14);
+  if (cur.kind === 'intro') { if (s.line) plate([[s.line, 480, 40, 21, '#fff']], 14); else if (s.big) plate([[s.title, 480, 40, 36, '#ffd23f']], 16); }
   else plate([[s.title, 480, 60, 33, '#ffd23f']].concat(cur.caption ? [[cur.caption, 480, 115, 18, '#5cff8f']] : []), 16);
   if (cur.t > 1) text(cur.kind === 'intro' ? 'PRESS ANY KEY TO SKIP' : 'ENTER TO SKIP', 944, 696, 10, '#8c86c8', 'right');
   var fade = Math.max(1 - t / 0.35, (t - (s.len - 0.35)) / 0.35);       /* fade between scenes */

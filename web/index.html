@@ -100,6 +100,8 @@ let players = 1, gags = new Set(), padWas = true;
 function opening(n) { players = n; Story.start('intro'); mode = 'story'; }
 function endStory() { down.clear(); if (mode === 'story') start(players); else mode = 'game'; }
 function finish() {
+  /* one Murderchicken Buck (a parody, see bucks.html) for every 1,000 points */
+  try { const won = game.players.reduce((a,p) => a + Math.floor(p.score/1000), 0); localStorage.setItem('mc-bucks', (Number(localStorage.getItem('mc-bucks')) || 0) + won); } catch (e) {}
   queue = game.players.map((p,i)=>({ player:i+1, s:p.score })).filter(q => q.s > scores[scores.length-1].s);
   nextEntry();
 }
@@ -249,7 +251,6 @@ function drawGame() {
     cx.globalAlpha = 1;
     if (P.superT > 0) { cx.strokeStyle = f2(12) ? '#ffd23f' : '#fff'; cx.lineWidth = 2; cx.beginPath(); cx.ellipse(h.x, h.y-4, 24, 26, 0, 0, 7); cx.stroke(); }
     if (h.bucket > 0 && (h.bucket > 2 || f2(8))) bucketHat(Math.round(h.x + (flip ? -5 : 5)), Math.round(h.y - 22));
-    if (dizzy) plate([['DIZZY', h.x, h.y+24, 8, '#7df9ff']], 3);
     if (dizzy) for (let i=0;i<3;i++) { const a = t*9 + i*2.1; cx.fillStyle = i%2 ? '#ffd23f' : '#fff'; cx.fillRect(h.x+Math.cos(a)*17-2, h.y-24+Math.sin(a)*5-2, 4, 4); }
     if (shove) {                                                                        /* effort: sweat and dust */
       const k = (t*4) % 1; cx.fillStyle = '#7df9ff'; cx.fillRect(h.x - h.face*4, h.y - 28 - k*6, 3, 5); cx.fillRect(h.x + h.face*4, h.y - 22 - k*8, 2, 4);
@@ -270,7 +271,7 @@ function drawGame() {
   }
   for (const b of g.bolts) { cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); cx.fillStyle = '#ff3b6b'; cx.fillRect(-10,-2,13,4); cx.fillStyle = '#fff'; cx.fillRect(-5,-1,9,2); cx.restore(); }
   for (const s of g.shots) { cx.fillStyle = '#5cff8f'; cx.beginPath(); cx.arc(s.x,s.y,s.r+1,0,7); cx.fill(); cx.fillStyle = '#fff'; cx.fillRect(s.x-1,s.y-1,3,3); }
-  if (L.bucket && (L.bucket.t > 2.5 || f2(8))) { bucketHat(Math.round(L.bucket.x), Math.round(L.bucket.y)); plate([['HAT', L.bucket.x, L.bucket.y+12, 8, '#e2e8f6']], 3); }
+  if (L.bucket && (L.bucket.t > 2.5 || f2(8))) { bucketHat(Math.round(L.bucket.x), Math.round(L.bucket.y)); }
   /* corn is drawn over everything so you can duck into it */
   for (const o of L.obs) if (o.type === 'corn') { cx.globalAlpha = h.hidden && Math.abs(h.x-o.x) < 40 && Math.abs(h.y-o.y) < 31 ? 0.6 : 0.95; prop('corn', o.x, o.y); cx.globalAlpha = 1; }
   const tr = L.tractor;
@@ -295,17 +296,11 @@ function drawGame() {
   if (g.nooo > 0) {                       /* the whole screen mourns */
     cx.fillStyle = 'rgba(255,20,50,' + (0.18 + 0.35 * f2(8)) * Math.min(1, g.nooo) + ')'; cx.fillRect(MC.F.x0, MC.F.y0, MC.F.x1-MC.F.x0, MC.F.y1-MC.F.y0);
     const sx = (f2(30) ? 8 : -8) * Math.min(1, g.nooo);
-    plate([['NOOOO!!', 480 + sx, 300, 72, '#fff'], ['POWER LOST', 480, 400, 24, '#ff5a4f']], 24);
+    plate([['NOOOO!!', 480 + sx, 300, 72, '#fff']], 24);
   }
   if (g.state === 'ready') plate([
-    [(g.players.length > 1 ? 'PLAYER ' + (g.cur+1) + ' ' : '') + 'GET READY', 480, 270, 24, '#7df9ff'],
-    [MC.LEVELS[(P.level-1) % MC.LEVELS.length].tip, 480, 315, 15, '#fff']], 16);
-  if (g.state === 'rescue') plate([['ROUND-UP!', 480, 80, 24, '#5cff8f']], 12);
-  if (g.state === 'clear') {
-    const lines = [['LEVEL CLEAR', 480, 270, 27, '#ffd23f']];
-    if (P.level === 2 || P.level === 4) lines.push([P.level === 2 ? 'UPGRADE: TWIN BLASTER' : 'UPGRADE: SPREAD SHOT', 480, 315, 16, '#5cff8f']);
-    plate(lines, 16);
-  }
+    [(g.players.length > 1 ? 'PLAYER ' + (g.cur+1) + '  ' : '') + 'LEVEL ' + P.level, 480, 290, 24, '#7df9ff']], 14);
+  if (g.state === 'clear') plate([['LEVEL CLEAR', 480, 290, 27, '#ffd23f']], 16);
   if (g.state === 'over') {
     paused = false;
     plate([['GAME OVER', 480, 300, 42, '#ff5a4f'], ['PRESS ENTER', 480, 390, 18, '#fff']], 20);
@@ -324,7 +319,7 @@ function frame() {
     const f = Math.floor(performance.now()/130) % 4;
     sprite('rookie','walk',f,370,360,false); sprite('grunt','walk',f,590,360,true);
     text('PRESS 1 FOR ONE PLAYER', 480, 450, 18); text('PRESS 2 FOR TWO PLAYERS', 480, 495, 18);
-    text('CLEAR THE ALIENS. SAVE ANIMALS FOR BONUS', 480, 575, 14, '#5cff8f'); text('SHOVE HAY TO BLOCK, TRAP AND SQUASH', 480, 605, 14, '#7df9ff');
+
   } else if (mode === 'entry') {
     text('PLAYER ' + entry.player + ' HIGH SCORE', 480, 180, 24, '#ffd23f'); text(String(entry.s), 480, 245, 33);
     text((entry.n + '___').slice(0,3), 480, 345, 54, '#5cff8f'); text('TYPE INITIALS, THEN ENTER', 480, 465, 16);
@@ -360,6 +355,7 @@ function loop(now) {
 window.__mc = { start, get game() { return game; } };
 requestAnimationFrame(loop);
 </script>
+<a href="bucks.html" style="position:fixed;right:10px;bottom:6px;color:#8c86c8;font:12px monospace">Murderchicken Bucks</a>
 <script src="story.js"></script>
 </body>
 </html>
