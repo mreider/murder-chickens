@@ -20,10 +20,21 @@ function history(now, hours) {
   for (var t = Math.floor(now / step) * step - h * HOUR; t <= now; t += step) out.push([new Date(t).toISOString(), price(t)]);
   return out;
 }
-var NEWS = ['Fox appointed head of coop security', 'Founder says funds are safe, will not say where', 'Audit finds 40% of reserves are gravel',
-  'Insider trading probe finds the insider was an egg', 'Saucer buys the dip, then the cow', 'Rooster claims he invented morning',
-  'Exchange halts withdrawals after being eaten', 'Holders told to sit on it until it hatches', 'Court rules chicken is not a security, remains very armed',
-  'Whale alert: it is a cow, and it is leaving', 'Celebrity endorses Bucks, is a goat', 'Developers ship update, it is mostly feathers'];
+var NEWS = [
+  "I bought one Chicken Buck. Now I have one.",
+  "I wrote my wallet code on an egg. Then I had breakfast.",
+  "Someone stole my wallet. Now we both have nothing.",
+  "I diversified. Now I have two kinds of nothing.",
+  "I mined for three days. It turned out to be a regular hole.",
+  "A fox offered to watch my Bucks. He hasn't blinked.",
+  "I kept my savings in a hen. She crossed the road.",
+  "I tried to cash out. The cashier was a goat. He ate the receipt.",
+  "The price is 0.004 eggs. Nobody can make change.",
+  "I asked a cow about the market. She was taken mid-sentence.",
+  "I sold at the top. It was a very short table.",
+  "My Bucks are in cold storage. Next to the eggs. I keep mixing them up.",
+  "I bought the dip. It was guacamole.",
+  "I have a chicken that lays money. Unfortunately, he's a rooster."];
 function headlines(now, n) {
   var out = [], h = Math.floor(now / HOUR), used = {};
   for (var k = 0; out.length < n && k < 60; k++) { var i = Math.floor(hash(h - k) * NEWS.length); if (!used[i]) { used[i] = 1; out.push(NEWS[i]); } }
