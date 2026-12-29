@@ -2,8 +2,10 @@
 
 Built in Defold for HTML5 (WASM). Robotron-style arena, loosely. The numbers below are what `web/game.js` does today.
 
-## Story (not built yet)
+## Story (in the browser prototype: web/story.js)
 Peaceful farm, clouds and sinister music, a saucer takes the cows, the farmer grabs hens, wires chips and lasers into them in a lab under the barn floor.
+
+Skippable scenes play after levels 2 (twin blaster), 4 (spread shot) and 5 (the rooster), then repeat each loop.
 
 ## Arena
 - 960x720 screen. Hen speed 300, aliens much slower and never above 80% of hen speed (the rooster dash and tractor warn first).
@@ -35,5 +37,5 @@ Galaga-style header, one or two players alternating, top ten with initials. Spar
 Xbox and Bluetooth pads: left stick or d-pad to move, right stick to fire, buttons to start, pause and enter initials, one pad per player or one shared, a mapping file for unusual pads. Test on real hardware.
 
 ## Later
-- Interstitial upgrade scenes, more bosses, music and sound.
+- More bosses, real music tracks and sound.
 - Chicken-wallet: a secret code holding chicken-bucks, spent on rebuilding the farm between games. No real money in or out, and bucks never affect high score runs. Needs a small server.

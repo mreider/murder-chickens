@@ -94,7 +94,11 @@ if (!Array.isArray(scores) || !scores.length) scores = [30000,25000,20000,15000,
 
 let mode = 'title', game = null, paused = false, boxes = false, entry = null, queue = [];
 const down = new Set();
-function start(n) { game = MC.newGame(n); mode = 'game'; paused = false; }
+function start(n) { game = MC.newGame(n); mode = 'game'; paused = false; gags = new Set(); }
+let players = 1, gags = new Set(), padWas = true;
+/* press 1 or 2: the story first, any key skips it */
+function opening(n) { players = n; Story.start('intro'); mode = 'story'; }
+function endStory() { down.clear(); if (mode === 'story') start(players); else mode = 'game'; }
 function finish() {
   queue = game.players.map((p,i)=>({ player:i+1, s:p.score })).filter(q => q.s > scores[scores.length-1].s);
   nextEntry();
@@ -117,18 +121,19 @@ addEventListener('keydown', e => {
     return;
   }
   if (e.code === 'KeyM') muted = !muted;
+  if (mode === 'story' || mode === 'gag') { if (e.code !== 'KeyM' && Story.canSkip(e.code)) endStory(); return; }
   if (e.code === 'KeyH') boxes = !boxes;
   if (mode === 'game') {
     if (game.state === 'over') { if (e.code === 'Enter') finish(); return; }   /* no pausing a finished game */
     if (e.code === 'KeyP' || e.code === 'Escape') paused = !paused;
     return;
   }
-  if (e.key === '1') start(1);
-  if (e.key === '2') start(2);
+  if (e.key === '1') opening(1);
+  if (e.key === '2') opening(2);
 });
 addEventListener('keyup', e => down.delete(e.code));
 addEventListener('blur', () => { down.clear(); if (mode === 'game' && game.state !== 'over') paused = true; });
-cv.addEventListener('pointerdown', () => cv.focus());
+cv.addEventListener('pointerdown', () => { cv.focus(); if ((mode === 'story' || mode === 'gag') && Story.canSkip('pad')) endStory(); });
 
 function input() {
   const k = c => down.has(c) ? 1 : 0;
@@ -311,6 +316,7 @@ function gunName(level) { return ['rookie','twin','spread'][MC.gunLevel(level)-1
 
 function frame() {
   cx.drawImage(bg, 0, 0);
+  if (mode === 'story' || mode === 'gag') { Story.draw(); return; }      /* full screen, no scores */
   if (mode === 'game') drawGame();
   else if (mode === 'title') {
     text('MURDER', 480, 140, 60, '#ffd23f'); text('CHICKENS', 480, 215, 60, '#ffd23f');
@@ -332,7 +338,17 @@ function frame() {
 let last = performance.now(), acc = 0, shoveAt = 0;
 function loop(now) {
   acc += Math.min(0.1, (now - last)/1000); last = now;
+  /* any controller button skips too */
+  const pad = (navigator.getGamepads ? Array.from(navigator.getGamepads()) : []).find(Boolean), held = !!pad && pad.buttons.some(b => b.pressed);
+  if (held && !padWas && (mode === 'story' || mode === 'gag') && Story.canSkip('pad')) endStory();
+  padWas = held;
   while (acc >= 1/60) {
+    if ((mode === 'story' || mode === 'gag') && Story.update(1/60)) endStory();
+    /* after some levels, a short gag before the next one */
+    if (mode === 'game' && !paused && game.state === 'clear' && game.timer < 0.05) {
+      const lv = game.players[game.cur].level, kind = Story.after(lv), key = game.cur + ':' + lv;
+      if (kind && !gags.has(key)) { gags.add(key); Story.start(kind, lv === 2 ? 'TWIN BLASTER' : lv === 4 ? 'SPREAD SHOT' : ''); mode = 'gag'; }
+    }
     if (mode === 'game' && !paused) { MC.update(game, input(), 1/60); for (const ev of game.events) if (SFX[ev]) SFX[ev](); game.events.length = 0;
       if (game.hen.pushing && now - shoveAt > 230) { shoveAt = now; beep(95, 70, 0.12, 'sawtooth', 0.05); } }
     acc -= 1/60;
@@ -343,5 +359,6 @@ function loop(now) {
 window.__mc = { start, get game() { return game; } };
 requestAnimationFrame(loop);
 </script>
+<script src="story.js"></script>
 </body>
 </html>
