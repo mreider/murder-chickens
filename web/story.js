@@ -3,7 +3,7 @@
 (function (root) {
 'use strict';
 
-['house', 'house_day', 'barn', 'coop', 'farmer', 'hero', 'cloud_white', 'cloud_dark'].forEach(function (n) { IMG[n] = new Image(); IMG[n].src = n + '.png'; });
+['house', 'house_day', 'barn', 'coop', 'farmer', 'hero', 'fluffy', 'cloud_white', 'cloud_dark'].forEach(function (n) { IMG[n] = new Image(); IMG[n].src = n + '.png'; });
 
 var cur = null;
 function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -22,6 +22,7 @@ function art(name, x, y, scale, opts) {
 }
 /* the animated sprite sheets have rows: idle, walk, attack, hurt, die, spawn */
 function hen(name, x, y, scale, t, row, flip) { art(name, x, y, scale, { w: 72, h: 60, row: row === undefined ? 1 : row, fr: Math.floor(t * 12) % 4, flip: flip }); }
+function fluffy(x, y, scale, t, flip) { art('fluffy', x, y, scale, { w: 28, h: 26, fr: Math.floor(t * 7) % 2, flip: flip }); }   /* before the upgrade */
 function grunt(x, y, scale, t, flip) { art('grunt', x, y, scale, { w: 64, h: 60, row: 1, fr: Math.floor(t * 10) % 4, flip: flip }); }
 function cow(x, y, scale, t, flip) { art('cow', x, y, scale, { w: 56, h: 44, fr: Math.floor(t * 6) % 4, flip: flip }); }
 function saucer(x, y, scale, t) { art('scout', x, y, scale, { w: 96, h: 60, row: 0, fr: Math.floor(t * 10) % 4 }); }
@@ -92,7 +93,7 @@ var INTRO = [
       art('farmer', x, 620 - (flick(t, 9) ? 6 : 0), 4, { flip: back });
       if (t > 2.4) for (var i = 0; i < 3; i++) {                /* hens tumble out and follow */
         var hx = t < 3 ? lerp(640, 560 + i * 45, (t - 2.4) / 0.6) : x + 100 + i * 80;
-        hen('rookie', hx, 630 - Math.abs(Math.sin(t * 9 + i)) * 22, 1.6, t + i * 0.1, 0, back);
+        fluffy(hx, 630 - Math.abs(Math.sin(t * 9 + i)) * 22, 2.2, t + i * 0.3, back);
       }
     } },
   { len: 6, 
@@ -110,11 +111,12 @@ var INTRO = [
       });
       rect(380, 500, 260, 22, '#8796bd'); rect(396, 522, 16, 94, '#49557c'); rect(608, 522, 16, 94, '#49557c');
       art('farmer', t < 1.6 ? 195 : lerp(195, 700, ease((t - 1.6) / 1)), t < 1.6 ? lerp(230, 616, t / 1.6) : 616, 5, { flip: t > 2.6 });
-      if (t > 1.8) hen('rookie', 500, 508, 3, 0, 0);
+      if (t > 1.8) { if (t < 5) fluffy(500, 508, 4, t > 3 ? 0 : t, false); else hen('rookie', 500, 508, 3, 0, 0); }
       if (t > 3) {                                               /* the arm lowers a chip into her head */
-        var y = lerp(250, 368, ease((t - 3) / 1.6)), cxp = 545;
+        var y = lerp(250, 405, ease((t - 3) / 1.6)), cxp = 520;
         rect(cxp - 3, 226, 6, y - 246, '#8796bd'); rect(cxp - 16, y - 24, 32, 8, '#8796bd'); rect(cxp - 16, y - 18, 6, 14, '#8796bd'); rect(cxp + 10, y - 18, 6, 14, '#8796bd');
         rect(cxp - 10, y - 14, 20, 16, '#1f9a5a'); for (var k = 0; k < 3; k++) { rect(cxp - 14, y - 12 + k * 5, 4, 2, '#ffd23f'); rect(cxp + 10, y - 12 + k * 5, 4, 2, '#ffd23f'); }
+        if (t > 4.95 && t < 5.15) rect(0, 226, 960, 494, 'rgba(255,255,255,.7)');
         if (t > 4.6) for (var n = 0; n < 14; n++) { var a = n * 0.45 + t * 9, d = 14 + ((t * 120 + n * 23) % 46); rect(cxp + Math.cos(a) * d, y + Math.sin(a) * d * 0.7, 5, 5, n % 2 ? '#fff' : '#ffd23f'); }
       }
     } },
