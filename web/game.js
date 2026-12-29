@@ -727,6 +727,39 @@ function updateBolts(g, dt) {
   g.bolts = g.bolts.filter(function (b) { return !b.dead; });
 }
 
+function levelClear(g) { g.state = 'clear'; g.timer = 2.4; g.shots = []; g.events.push('clear'); }
+/* Last alien down with animals still out: they fly to the hen, one after another, then the level ends. */
+function roundUp(g) {
+  var L = g.L;
+  g.state = 'rescue'; g.shots = []; g.bolts = []; L.bucket = null; L.patties = [];
+  if (L.tractor) { L.tractor.on = false; L.tractor.warn = 0; }
+  L.saucers.forEach(function (u) { u.target = null; u.leaving = true; });
+  L.animals.forEach(function (c, i) { c.state = 'flying'; c.by = null; c.wait = 0.25 + i * 0.3; c.fly = 0; c.fromX = c.x; c.fromY = c.y; });
+  g.hen.dizzy = 0; g.hen.splat = 0;
+}
+function updateRoundUp(g, input, dt) {
+  var L = g.L, h = g.hen, mx = input.mx, my = input.my, m = Math.hypot(mx, my);
+  if (m > 1) { mx /= m; my /= m; }
+  h.moving = m > 0.1; h.shoot = 0; g.bolts = [];
+  if (Math.abs(mx) > 0.1) h.face = mx > 0 ? 1 : -1;
+  moveHen(g, mx, my, dt);
+  L.saucers.forEach(function (u) { u.x += u.dir * 340 * dt; });
+  L.saucers = L.saucers.filter(function (u) { return u.x > -60 && u.x < W + 60; });
+  L.animals.forEach(function (c) {
+    if (c.wait > 0) { c.wait -= dt; return; }
+    c.fly = Math.min(1, c.fly + dt / 0.55);
+    c.x = c.fromX + (h.x - c.fromX) * c.fly;
+    c.y = c.fromY + (h.y - c.fromY) * c.fly - Math.sin(c.fly * Math.PI) * 90;     /* in an arc, right over the hay */
+    c.a = h.x < c.fromX ? Math.PI : 0;
+    if (c.fly >= 1) {
+      L.saved++; var pts = 1000 * Math.min(5, L.saved);
+      c.gone = true; award(g, pts); say(g, String(pts), h.x, h.y - 20); g.events.push('moo'); charge(g, T.rescueCharge);
+    }
+  });
+  L.animals = L.animals.filter(function (c) { return !c.gone; });
+  if (!L.animals.length) levelClear(g);
+}
+
 /* input: { mx, my, fx, fy } each -1, 0 or 1 (or analog) */
 function update(g, input, dt) {
   g.t += dt;
@@ -739,6 +772,7 @@ function update(g, input, dt) {
     if (g.timer <= 0) { g.players[g.cur].level++; startLevel(g); }
     return;
   }
+  if (g.state === 'rescue') { updateRoundUp(g, input, dt); return; }
   var h = g.hen, L = g.L;
   var mx = input.mx, my = input.my, m = Math.hypot(mx, my);
   if (m > 1) { mx /= m; my /= m; }
@@ -809,7 +843,7 @@ function update(g, input, dt) {
   }
   var hostile = L.returns.length || L.saucers.some(function (u) { return u.cargo && u.hp > 0; }) ||
     L.animals.some(function (c) { return c.state === 'ridden' || c.state === 'cyborg' || c.state === 'dropping'; });
-  if (!L.enemies.length && L.wave <= 0 && !hostile) { g.state = 'clear'; g.timer = 2.4; g.shots = []; g.events.push('clear'); }
+  if (!L.enemies.length && L.wave <= 0 && !hostile) { if (L.animals.length) roundUp(g); else levelClear(g); }
 }
 
 var api = { W: W, H: H, F: F, SKY: SKY, T: T, KIND: KIND, LEVELS: LEVELS, newGame: newGame, update: update,
