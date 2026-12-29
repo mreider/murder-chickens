@@ -1,4 +1,4 @@
-# Murderchickens game plan
+# Murder Chickens game plan
 
 Built in Defold for HTML5 (WASM). Robotron-style arena, loosely. The numbers below are what `web/game.js` does today.
 

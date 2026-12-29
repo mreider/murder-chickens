@@ -1,4 +1,4 @@
-/* Murderchickens arena prototype. Logic is separate from drawing so it can be simulated. */
+/* Murder Chickens arena prototype. Logic is separate from drawing so it can be simulated. */
 (function (root) {
 'use strict';
 var W = 960, H = 720, F = { x0: 12, y0: 60, x1: 948, y1: 678 };

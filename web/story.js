@@ -120,7 +120,7 @@ var INTRO = [
         if (t > 4.6) for (var n = 0; n < 14; n++) { var a = n * 0.45 + t * 9, d = 14 + ((t * 120 + n * 23) % 46); rect(cxp + Math.cos(a) * d, y + Math.sin(a) * d * 0.7, 5, 5, n % 2 ? '#fff' : '#ffd23f'); }
       }
     } },
-  { len: 6, title: 'MURDERCHICKENS',
+  { len: 6, title: 'MURDER CHICKENS',
     draw: function (t) {
       var fired = t > 3.4, shake = fired && t < 4.2 ? (flick(t, 30) ? 5 : -5) : 0;
       bands(['#12041c', '#24082c', '#3a0d38', '#52123c'], 0, 720);
