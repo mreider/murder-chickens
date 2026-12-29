@@ -2,5 +2,10 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "murder-chickens",
   "compatibility_date": "2026-12-29",
-  "assets": { "directory": "./web" }
+  "assets": { "directory": "./web" },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "murderchickens.fyi", "custom_domain": true },
+    { "pattern": "www.murderchickens.fyi", "custom_domain": true }
+  ]
 }
