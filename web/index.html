@@ -213,7 +213,7 @@ function drawGame() {
   const add = (y, fn) => layer.push([y, fn]);
   for (const o of L.bales) add(o.y + 4, () => { const im = IMG.hay; if (im.width) cx.drawImage(im, o.hp > 5 ? 0 : 34, 0, 34, 30, Math.round(o.x-17), Math.round(o.y-18), 34, 30); });
   for (const o of L.obs) if (o.type === 'fence') add(o.y, () => prop('fence', o.x, o.y, 1, 0, false, -5));
-  for (const c of L.animals) add(c.state === 'lifted' || c.state === 'falling' || c.state === 'dropping' ? 900 : c.y, () => {
+  for (const c of L.animals) add(c.state === 'lifted' || c.state === 'falling' || c.state === 'dropping' || c.state === 'flying' ? 900 : c.y, () => {
     const flip = Math.cos(c.a) < 0, cyborg = c.state === 'cyborg' || c.state === 'dropping', ridden = c.state === 'ridden';
     const [fw, fh, ax, ay, n] = c.type === 'cow' ? [56,44,28,28,4] : [48,36,24,24,2];
     const im = IMG[(cyborg ? 'cyborg_' : c.muddy > 0 && c.type === 'pig' ? 'muddy_' : '') + c.type];
@@ -300,6 +300,7 @@ function drawGame() {
   if (g.state === 'ready') plate([
     [(g.players.length > 1 ? 'PLAYER ' + (g.cur+1) + ' ' : '') + 'GET READY', 480, 270, 24, '#7df9ff'],
     [MC.LEVELS[(P.level-1) % MC.LEVELS.length].tip, 480, 315, 15, '#fff']], 16);
+  if (g.state === 'rescue') plate([['ROUND-UP!', 480, 80, 24, '#5cff8f']], 12);
   if (g.state === 'clear') {
     const lines = [['LEVEL CLEAR', 480, 270, 27, '#ffd23f']];
     if (P.level === 2 || P.level === 4) lines.push([P.level === 2 ? 'UPGRADE: TWIN BLASTER' : 'UPGRADE: SPREAD SHOT', 480, 315, 16, '#5cff8f']);

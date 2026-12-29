@@ -53,7 +53,7 @@ function taken(){ const g=fresh(); g.hen.x=100; g.hen.y=600; g.hen.inv=99; g.pla
   const u={x:500,y:106,hp:3,hurt:0,target:null,leaving:false,dir:1}; g.L.saucers=[u]; g.L.wave=30; g.L.total=40; for(let i=0;i<300&&!u.cargo;i++) MC.update(g,NONE,dt); assert(u.cargo==='pig'); return [g,u]; }
 { const [g]=taken(); assert(Math.abs(g.players[0].power-0.34)<0.01); let secs=0; while(!g.L.animals.some(a=>a.state==='cyborg')&&secs<20){ g.hen.inv=99; run(g,NONE,0.5); secs+=0.5; } assert(secs<9,'slow '+secs); ok('cyborg back in '+secs+'s'); 
   const c=g.L.animals.find(a=>a.state==='cyborg'); g.L.enemies=[]; g.L.wave=0; g.L.bales=[]; g.L.obs=[]; g.L.saucers=[]; g.L.saucerT=[]; c.x=600; c.y=400; g.hen.x=300; const s=g.players[0].score;
-  for(let i=0;i<90&&c.state==='cyborg';i++){ g.hen.y=c.y; MC.update(g,{mx:0,my:0,fx:1,fy:0},dt);} assert(c.state==='walk'); assert(g.players[0].score-s===3000); ok('armor off pays 3000'); }
+  for(let i=0;i<90&&c.state==='cyborg';i++){ g.hen.y=c.y; MC.update(g,{mx:0,my:0,fx:1,fy:0},dt);} assert(c.state==='walk'||c.state==='flying'); assert(g.players[0].score-s===3000); ok('armor off pays 3000'); }
 { const [g,u]=taken(); g.players[0].power=0.68; g.L.bales=[]; for(let i=0;i<60&&u.hp>0;i++){ g.hen.inv=9; g.hen.y=300; g.hen.x=Math.max(14,Math.min(946,u.x+24)); MC.update(g,{mx:0,my:0,fx:0,fy:-1},dt);} assert(u.hp<=0,'hp '+u.hp); assert(g.nooo>1); assert(g.players[0].power===0); assert(!g.L.animals.some(a=>a.type==='pig')); run(g,NONE,3); assert(!g.L.animals.some(a=>a.type==='pig')); ok('NOOOO: she is lost and so is power'); }
 // patties and muddy pigs
 { const g=fresh(); g.hen.x=100; g.hen.y=600; g.hen.inv=99; const e=E(500,400,'grunt',0); e.speed=98; g.L.enemies.push(e); g.L.patties=[{x:500,y:408}]; MC.update(g,NONE,dt); const x=e.x,y=e.y; run(g,NONE,1.5); assert(Math.hypot(e.x-x,e.y-y)<3&&!g.L.patties.length); ok('alien stuck in patty'); }
@@ -74,3 +74,8 @@ function taken(){ const g=fresh(); g.hen.x=100; g.hen.y=600; g.hen.inv=99; g.pla
     let total=0; for(let x=32;x<=928;x+=S) for(let y=168;y<=656;y+=S) if(free(x,y)) total++;
     const seen=new Set(['480,416']), q=[[480,416]]; while(q.length){ const [x,y]=q.pop(); for(const [a,b] of [[S,0],[-S,0],[0,S],[0,-S]]){ const nx=x+a,ny=y+b,k=nx+','+ny; if(!seen.has(k)&&nx>=32&&nx<=928&&ny>=168&&ny<=656&&free(nx,ny)){seen.add(k);q.push([nx,ny]);} } }
     if(seen.size/total<worst){worst=seen.size/total;at=lv;} } console.log('least open level',at,(worst*100).toFixed(1)+'%'); assert(worst>0.95); ok('no sealed areas'); }
+
+// the level waits for the animals, which fly over
+{ const g=fresh(); g.L.enemies=[]; g.hen.x=200; g.hen.y=400; g.L.animals=['cow','pig','sheep'].map((type,i)=>({type,x:700,y:250+i*150,ground:250+i*150,a:0,state:'walk',calm:9,spook:0,patty:99})); g.L.animals[0].penned=true;
+  MC.update(g,NONE,dt); assert(g.state==='rescue',g.state); run(g,NONE,0.5); assert(g.state==='rescue'); let secs=0.5; while(g.state==='rescue'&&secs<5){ run(g,NONE,0.1); secs+=0.1; } assert(g.state==='clear'&&!g.L.animals.length); assert(g.players[0].score===6000, g.players[0].score); ok('round-up in '+secs.toFixed(1)+'s'); }
+{ const g=fresh(); g.L.enemies=[]; MC.update(g,NONE,dt); assert(g.state==='clear'); ok('no animals, ends at once'); }
