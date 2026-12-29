@@ -1,9 +1,9 @@
-/* Murderchicken Bucks: a parody "market". The price is made up from the clock, so the page and the API
+/* Chicken Bucks: a parody "market". The price is made up from the clock, so the page and the API
    always agree and nothing needs to be stored. There is no blockchain, no money and nothing to buy. */
 (function (root) {
 'use strict';
 var MIN = 60000, HOUR = 60 * MIN, WEEK = 7 * 24 * HOUR;
-var NOTICE = 'Murderchicken Bucks are a game joke. They are not on any blockchain and have no money value. Anyone selling you one is a fox.';
+var NOTICE = 'Chicken Bucks are a game joke. They are not on any blockchain and have no money value. Anyone selling you one is a fox.';
 
 function hash(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 function noise(t, step) { var i = Math.floor(t / step), f = t / step - i; f = f * f * (3 - 2 * f); return hash(i + step % 9973) * (1 - f) + hash(i + 1 + step % 9973) * f - 0.5; }
@@ -31,7 +31,7 @@ function headlines(now, n) {
 }
 function quote(now) {
   var p = price(now), was = price(now - 24 * HOUR);
-  return { name: 'Murderchicken Bucks', parody: true, blockchain: null, money_value: 0, unit: 'eggs', price_eggs: p,
+  return { name: 'Chicken Bucks', parody: true, blockchain: null, money_value: 0, unit: 'eggs', price_eggs: p,
     change_24h_pct: Math.round((p / was - 1) * 1000) / 10, next_rug_pull: new Date(now - sinceRug(now) + WEEK).toISOString(),
     as_of: new Date(now).toISOString(), notice: NOTICE };
 }
