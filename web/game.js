@@ -130,7 +130,7 @@ function squash(g, b) {
     unblock(g, e, e.r);
     var out = e.x < F.x0 + reach || e.x > F.x1 - reach || e.y < SKY + reach || e.y > F.y1 - reach;
     var still = solids(g).some(function (o) { return Math.abs(e.x - o.x) < o.w / 2 + reach - 2 && Math.abs(e.y - o.y) < o.h / 2 + reach - 2; });
-    if (out || still) { e.hp = 0; kill(g, e, 2); say(g, 'SQUASH!', e.x, e.y); g.events.push('squash'); }
+    if (out || still) { e.hp = 0; kill(g, e, 2); g.events.push('squash'); }
   });
 }
 
@@ -284,7 +284,7 @@ function charge(g, n) {
   var P = g.players[g.cur];
   if (P.superT > 0) return;
   P.power = clamp(P.power + n, 0, 1);
-  if (P.power >= 0.999) { P.power = 0; P.superT = T.superTime; say(g, 'SUPER GUN!', g.hen.x, g.hen.y - 30); g.events.push('power'); }
+  if (P.power >= 0.999) { P.power = 0; P.superT = T.superTime; g.events.push('power'); }
 }
 
 function fire(g, dx, dy) {
@@ -485,7 +485,7 @@ function updateSaucers(g, dt) {
         var c = addAnimal(g, { x: u.x, y: SKY + 60 + g.rand() * 200 });
         c.type = u.cargo; c.penned = false; c.ground = c.y; c.y = u.y + 30; c.state = 'dropping'; c.hp = 6;
         u.cargo = null; u.leaving = true;
-        say(g, 'SHE IS BACK!', c.x, c.ground - 40); g.events.push('beam');
+        g.events.push('beam');
       }
       return;
     }
@@ -496,7 +496,7 @@ function updateSaucers(g, dt) {
     }
     if (!u.target) { u.x += u.dir * 90 * dt; if (u.x > W - 60) u.dir = -1; if (u.x < 60) u.dir = 1; return; }
     var a = u.target, gap = a.x - u.x;
-    if (a.muddy > 0) { say(g, 'TOO SLIPPERY!', a.x, a.y - 30); release(u); return; }
+    if (a.muddy > 0) { release(u); return; }
     if (a.state !== 'lifted') {
       u.x += clamp(gap, -170 * dt, 170 * dt);
       if (Math.abs(gap) < 4) {
@@ -507,13 +507,13 @@ function updateSaucers(g, dt) {
       var cut = blocker(g, u, a);
       if (cut) {                                              /* you shoved hay under the beam */
         release(u); u.leaving = true; L.saucerT.push(10);
-        award(g, 750); say(g, 'BLOCKED! 750', cut.x, cut.y - 20); g.events.push('clear');
+        award(g, 750); say(g, '750', cut.x, cut.y - 20); g.events.push('clear');
         return;
       }
       a.x = u.x; a.y -= T.liftSpeed * dt;
       if (a.y <= SKY - 8) {
         a.gone = true; u.cargo = a.type; u.leaving = true; u.target = null; L.saucerT.push(9);
-        say(g, 'TAKEN!', u.x, 170); g.events.push('taken'); charge(g, -T.lossDrain);
+        g.events.push('taken'); charge(g, -T.lossDrain);
       }
     }
   });
@@ -557,7 +557,7 @@ function tryMount(g, c) {
     if (e.kind !== 'grunt' || e.spawn > 0 || e.hp <= 0 || dist(e, c) > e.r + 14) continue;
     g.L.enemies.splice(i, 1);
     if (c.by) release(c.by);
-    c.state = 'ridden'; c.spook = 0; say(g, 'YEE-HAW!', c.x, c.y - 30); g.events.push('mount');
+    c.state = 'ridden'; c.spook = 0; g.events.push('mount');
     return;
   }
 }
@@ -618,10 +618,10 @@ function updateAnimals(g, dt) {
 function updatePatties(g) {
   var L = g.L, h = g.hen;
   L.patties = L.patties.filter(function (p) {
-    if (h.splat <= 0 && Math.hypot(p.x - h.x, p.y - (h.y + 8)) < 14) { h.splat = 1.2; say(g, 'EWW!', h.x, h.y - 30); g.events.push('splat'); return false; }
+    if (h.splat <= 0 && Math.hypot(p.x - h.x, p.y - (h.y + 8)) < 14) { h.splat = 1.2; g.events.push('splat'); return false; }
     for (var i = 0; i < L.enemies.length; i++) {
       var e = L.enemies[i];
-      if (e.kind !== 'rooster' && e.spawn <= 0 && !(e.held > 0) && Math.hypot(p.x - e.x, p.y - (e.y + 8)) < e.r + 6) { e.held = T.pattyStuck; say(g, 'SPLAT!', e.x, e.y - 30); g.events.push('splat'); return false; }
+      if (e.kind !== 'rooster' && e.spawn <= 0 && !(e.held > 0) && Math.hypot(p.x - e.x, p.y - (e.y + 8)) < e.r + 6) { e.held = T.pattyStuck; g.events.push('splat'); return false; }
     }
     return true;
   });
@@ -633,7 +633,7 @@ function updateBucket(g, dt) {
   if (!def(g).bucket) return;
   if (L.bucket) {
     L.bucket.t -= dt;
-    if (dist(L.bucket, h) < 24) { h.bucket = T.bucketTime; L.bucket = null; say(g, 'BUCKET HAT!', h.x, h.y - 20); g.events.push('life'); }
+    if (dist(L.bucket, h) < 24) { h.bucket = T.bucketTime; L.bucket = null; g.events.push('life'); }
     else if (L.bucket.t <= 0) L.bucket = null;
   } else {
     L.bucketT -= dt;
@@ -685,7 +685,7 @@ function updateBolts(g, dt) {
           c.hp--;
           if (c.hp <= 0) {                                        /* armor off: she is herself again */
             c.state = 'walk'; c.calm = 4;
-            award(g, 3000); say(g, 'RESCUED! 3000', c.x, c.y - 30); g.events.push('boom');
+            award(g, 3000); say(g, '3000', c.x, c.y - 30); g.events.push('boom');
             charge(g, T.rescueCharge * 1.5);
           }
         }
@@ -803,7 +803,7 @@ function update(g, input, dt) {
   /* Dawdle with the last few (or too long) and they get angry: faster, and all after you. */
   var last = L.wave <= 0 && L.enemies.length <= 3 && !def(g).foes.rooster;
   if (last) L.anger += dt; else if (L.clock > L.total + 30) L.anger += dt * 0.4;
-  if (L.anger > 2 && !L.angry) { L.angry = true; say(g, 'THEY ARE GETTING ANGRY!', 480, 190); g.events.push('angry'); }
+  if (L.anger > 2 && !L.angry) { L.angry = true; g.events.push('angry'); }
 
   pickHunters(g);
   L.enemies.forEach(function (e) {

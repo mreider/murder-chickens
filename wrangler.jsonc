@@ -2,6 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "murder-chickens",
   "compatibility_date": "2026-12-29",
+  "main": "src/worker.js",
   "assets": { "directory": "./web" },
   "workers_dev": true,
   "routes": [
