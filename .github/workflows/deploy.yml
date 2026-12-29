@@ -19,6 +19,7 @@ jobs:
           node-version: 22
       - run: node tests/test.js
       - run: node tests/two.js
+      - run: node tests/bank.js
 
   deploy:
     needs: test
